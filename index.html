@@ -866,7 +866,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .btn-ghost { background: var(--bg-2); border: 1px solid transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--bg-2); border-color: var(--line); color: var(--ink); }
 .btn-lg { gap: 16px; padding: 10px 10px 10px 30px; }
-.btn-lg::after { content: ""; display: block !important; position: static; flex: none; width: 44px; height: 44px; border-radius: 50%; transform: none !important; background: color-mix(in srgb, var(--accent-ink) 18%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; transition: transform .3s var(--el-ease) !important; }
+.btn-lg:not(.el-arrow)::after { content: ""; display: block !important; position: static; flex: none; width: 44px; height: 44px; border-radius: 50%; transform: none !important; background: color-mix(in srgb, var(--accent-ink) 18%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; transition: transform .3s var(--el-ease) !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-lg::after { background-color: rgba(0,0,0,.14); filter: invert(1); } }
 :root[data-theme="dark"] .btn-lg::after { background-color: rgba(0,0,0,.14); filter: invert(1); }
 @media (hover: hover) { .btn:hover { transform: translateY(-2px); } .btn-lg:hover::after { transform: translateX(3px) !important; } }
@@ -990,6 +990,41 @@ summary { font-weight: 500; letter-spacing: -.015em; }
 .el-ring-line { margin-top: 20px; font-size: 17px; color: var(--ink-2); }
 .el-ring-line a { color: var(--ink); font-weight: 600; }
 mark.hl { background: none; color: var(--accent); padding: 0; }
+/* Newsletter: slim field and pill button, no stretched gap */
+.news { align-content: start; align-self: start; }
+.news .row { align-items: center; }
+.news input[type=email] { min-height: 52px; border-radius: 999px; border: 1px solid var(--line); padding: 12px 20px; }
+.news .btn { min-height: 52px; padding: 10px 22px; border-radius: 999px; }
+
+/* Buttons behave like the reference site: an arrow circle that fills the whole button on hover */
+.btn { white-space: nowrap; }
+.btn.el-arrow { position: relative; isolation: isolate; overflow: hidden; gap: 14px; padding: 8px 8px 8px 24px; min-height: 56px; }
+.btn.el-arrow::after { content: ""; display: block !important; position: relative; z-index: 1; flex: none; width: 40px; height: 40px; border-radius: 50%; transform: rotate(-45deg) !important;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='%2314201f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+  transition: transform .45s var(--el-ease), background-color .45s var(--el-ease) !important; filter: none !important; }
+.btn.el-arrow::before { content: ""; position: absolute; z-index: -1; top: 8px; bottom: 8px; right: 8px; width: 40px; border-radius: 999px; background: var(--el-fill, var(--accent)); opacity: 0; transition: width .5s var(--el-ease), top .5s var(--el-ease), bottom .5s var(--el-ease), right .5s var(--el-ease), opacity .2s; }
+.btn-primary.el-arrow { --el-fill: var(--ink); }
+.btn-primary.el-arrow::after { background-color: color-mix(in srgb, #fff 92%, transparent); }
+.btn-ghost.el-arrow { --el-fill: var(--accent); }
+.btn-ghost.el-arrow::after { background-color: var(--surface); }
+.btn-glass.el-arrow { --el-fill: var(--panel-hi); }
+@media (hover: hover) {
+  .btn.el-arrow:hover { transform: none; color: var(--accent-ink); }
+  .btn-glass.el-arrow:hover { color: #06201b; }
+  .btn.el-arrow:hover::before { opacity: 1; top: 0; bottom: 0; right: 0; width: 100%; }
+  .btn.el-arrow:hover::after { transform: rotate(0deg) !important; background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .btn-glass.el-arrow:hover::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='%2306201b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary.el-arrow { --el-fill: #eef3f1; } :root:not([data-theme="light"]) .btn.el-arrow:hover { color: #06201b; } }
+:root[data-theme="dark"] .btn-primary.el-arrow { --el-fill: #eef3f1; }
+:root[data-theme="dark"] .btn.el-arrow:hover { color: #06201b; }
+@media (max-width: 560px) { .btn.el-arrow { white-space: normal; text-align: left; overflow-wrap: anywhere; } }
+.tier .btn.el-arrow { white-space: normal; text-align: left; justify-content: space-between; font-size: 15px; }
+#start .start-cta.el-arrow { display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.2; }
+#start .founding .start-cta.el-arrow { flex: none; }
+/* Cards that are links lift gently, like the reference */
+.tile, .el-shot { transition: transform .45s var(--el-ease), box-shadow .45s var(--el-ease); }
+
 </style>
 
 </head>
@@ -1241,7 +1276,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
           <div><b id="out-d">58</b><span>full working days a year</span></div>
         </div>
         <p style="font-size:16px;color:var(--ink-2)">This is a rough estimate, not a promise. A Shop Tech Check looks at your real week and gives you a proper answer.</p>
-        <a class="btn btn-primary btn-lg" href="#zoom-chat">Find out with a free Shop Tech Check</a>
+        <a class="btn btn-primary btn-lg" href="#zoom-chat">Get my free Tech Check</a>
       </div>
     </div>
   </div>
@@ -2301,6 +2336,10 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
   }), { threshold: .6 });
   nums.forEach(n => cio.observe(n));
 })();
+</script>
+<script>
+/* Elegant 2026-12: main buttons get the arrow circle (not the top bar, phone bar, newsletter or demo tabs) */
+document.querySelectorAll('.btn').forEach(b => { if (!b.closest('.nav, .mbar, .news, .demo-tabs, .tabs')) b.classList.add('el-arrow'); });
 </script>
 </body>
 </html>

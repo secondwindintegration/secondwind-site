@@ -58,7 +58,7 @@ img { max-width: 100%; }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 19px; line-height: 1.65; overflow-x: hidden; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--surface); }
@@ -2320,7 +2320,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       const run = () => {
         if (i >= order.length) return;
         const j = jobs[order[i++]];
-        if (innerWidth < 1024) { const col = j.closest('.el-day'); days.scrollTo({ left: col.offsetLeft - days.offsetLeft, behavior: 'smooth' }); }
+        if (innerWidth < 1024) { const col = j.closest('.el-day'); days.scrollTo({ left: col.offsetLeft - days.offsetLeft }); }
         j.classList.add('done'); setTimeout(run, 2200);
       };
       const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(run, 900); } }, { threshold: .4 });

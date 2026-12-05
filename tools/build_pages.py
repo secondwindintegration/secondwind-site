@@ -20,6 +20,14 @@ PAGES = {
               "Book a free 30-minute Zoom chat with Jake. We'll look at where your hours go and show you what we'd set up, using the tools you already have."),
     'privacy': ('Privacy policy | Second Wind Integration',
                 'How Second Wind Integration collects, uses and looks after your information, under the Australian Privacy Principles.'),
+    'terms': ('Terms of service | Second Wind Integration',
+              'Our terms: written quotes, the 50% deposit, cancelling and refunds, month-to-month Care plans, AI drafts that wait for your OK, and your rights under Australian Consumer Law.'),
+    'guides': ('Free guides | Second Wind Integration',
+               'Free, practical guides for busy small business owners: stop losing customers to missed calls, and get paid on time with invoice reminders.'),
+    'missed-call-text-back': ('Missed calls: how to stop losing customers | Second Wind Integration',
+                              "Can't answer the phone while you're serving or on a job? How missed-call text back works, example texts you can copy, and what you can do yourself today."),
+    'invoice-reminders': ('Invoice reminders: get paid on time | Second Wind Integration',
+                          'A simple invoice reminder schedule, wording you can copy, and how to use the reminders already built into Xero and MYOB, so you get paid without the awkward chasing.'),
 }
 
 src = (ROOT / 'index.html').read_text(encoding='utf-8')

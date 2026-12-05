@@ -17,13 +17,13 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%231f3a5f'/%3E%3Cpath d='M7 12.5c4-3 7.5 2.5 12 0 1.8-1 3-1.2 4-.8M7 18c4-3 8 2.4 12.5 0 1.6-.9 2.6-1 3.5-.7' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%230e6b5c'/%3E%3Cpath d='M7 12.5c4-3 7.5 2.5 12 0 1.8-1 3-1.2 4-.8M7 18c4-3 8 2.4 12.5 0 1.6-.9 2.6-1 3.5-.7' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Get hours back every week in your shop. We set up simple helpers that answer customer questions day and night, sort enquiries and keep your shop info up to date, and nothing goes out without your OK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
@@ -807,6 +807,187 @@ footer.site::before { content: ""; position: absolute; top: -1px; left: 0; right
   #home #in-action .screen { height: 400px; }
   #proof .real-card { max-width: 250px; }
 }
+/* ==== Elegant 2026-12 (Jake approved, after tygn.com.au): lighter type, softer shapes, lists instead of boxes, calm motion ==== */
+:root {
+  --bg: #ffffff; --bg-2: #f5f7f6; --surface: #ffffff;
+  --ink: #14201f; --ink-2: #55625f; --line: #e3e8e6;
+  --accent: #0e6b5c;      /* eucalyptus: the one accent */
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f1ee;
+  --panel: #0f2a26; --panel-ink: #e9f1ee; --panel-dim: #9db5ae; --panel-hi: #7fd9c5;
+  --sky: #0e6b5c; --warm: #f2c46d;
+  --f-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --maxw: 1200px; --r-lg: 28px;
+  --shadow-1: 0 1px 2px rgba(20,32,31,.04); --shadow-2: 0 24px 64px -32px rgba(20,32,31,.18);
+  --el-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e1716; --bg-2: #152120; --surface: #121d1c; --ink: #eef3f1; --ink-2: #a7b6b2; --line: #25332f;
+    --accent: #5cc2ae; --accent-ink: #06201b; --accent-soft: #17302b; --panel: #0a2420; --sky: #5cc2ae; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e1716; --bg-2: #152120; --surface: #121d1c; --ink: #eef3f1; --ink-2: #a7b6b2; --line: #25332f;
+  --accent: #5cc2ae; --accent-ink: #06201b; --accent-soft: #17302b; --panel: #0a2420; --sky: #5cc2ae; color-scheme: dark; }
+
+body { font-family: var(--f-body); font-weight: 400; letter-spacing: -.005em; }
+h1, h2, h3, h4, .h2 { font-family: var(--f-display); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+h3 { letter-spacing: -.02em; }
+b, strong { font-weight: 600; }
+.h2 { font-size: clamp(32px, 4.4vw, 54px); }
+.lede { color: var(--ink-2); }
+.wrap { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 1024px) { .wrap { padding-left: max(64px, env(safe-area-inset-left, 0px)); padding-right: max(64px, env(safe-area-inset-right, 0px)); } }
+section { padding-block: clamp(72px, 10vw, 128px); }
+.line { border-top: 0; }
+.tint { background: var(--bg); }
+.tint .tier, .tint .steps4 li { background: var(--surface); }
+
+/* Section labels: a small soft pill, no dot */
+.kicker { display: inline-block; width: fit-content; padding: 4px 14px; border-radius: 999px; background: var(--bg-2); color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: .01em; text-transform: none; margin-bottom: 20px; }
+.kicker::before { display: none; }
+.sec-head .kicker { margin-bottom: 0; }
+
+/* Top bar: quiet text links, pill button */
+.nav, .nav.scrolled { background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom-color: transparent; box-shadow: none; }
+.nav.scrolled { box-shadow: 0 1px 0 var(--line); }
+.nav-progress, .hero-wave, footer.site::before, .hero::before, .hero::after, .hero-grid::before { display: none !important; }
+.brand { font-weight: 600; letter-spacing: -.02em; }
+.brand small { font-weight: 400; color: var(--ink-2); }
+.nav-links a { font-weight: 400; color: var(--ink-2); }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+.nav-phone { font-weight: 400; color: var(--ink-2); }
+.nav-phone b { font-weight: 600; color: var(--ink); }
+
+/* Buttons: pills, with a round arrow on the main ones */
+.btn { border-radius: 999px; font-family: var(--f-body); font-weight: 600; letter-spacing: -.005em; box-shadow: none !important; overflow: visible; }
+.btn-primary, .btn-primary:hover { background: var(--accent); }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+.btn-primary::after { display: none; }
+.btn-ghost { background: var(--bg-2); border: 1px solid transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--bg-2); border-color: var(--line); color: var(--ink); }
+.btn-lg { gap: 16px; padding: 10px 10px 10px 30px; }
+.btn-lg::after { content: ""; display: block !important; position: static; flex: none; width: 44px; height: 44px; border-radius: 50%; transform: none !important; background: color-mix(in srgb, var(--accent-ink) 18%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; transition: transform .3s var(--el-ease) !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-lg::after { background-color: rgba(0,0,0,.14); filter: invert(1); } }
+:root[data-theme="dark"] .btn-lg::after { background-color: rgba(0,0,0,.14); filter: invert(1); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } .btn-lg:hover::after { transform: translateX(3px) !important; } }
+@media (max-width: 560px) { .btn-lg { padding: 8px 8px 8px 22px; } .btn-lg::after { width: 38px; height: 38px; } }
+
+/* Cards and panels: softer, flatter, rounder */
+.tile, .tier, .svc article, .steps4 li, .side, .teaser, .ba div, .form, .calc, .pack-card, .price-step, .fit-wrap, .why-box, .promise { border-radius: var(--r-lg); box-shadow: none; border: 1px solid var(--line); }
+.form, .calc, .pack-card { background: var(--bg-2); border-color: transparent; }
+.from-price, .founding { border-radius: 20px; border: 0; background: var(--bg-2); }
+.founding .spots, .badge { background: var(--accent); box-shadow: none; }
+.tier.feat { border: 1px solid var(--accent); background: var(--surface); animation: none !important; }
+.glow::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover, .tier:hover, .svc article:hover, .steps4 li:hover, .side:hover, .ba div:hover, .price-step:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); }
+}
+.tick { background: transparent; color: var(--accent); width: 22px; height: 22px; font-size: 15px; }
+.hi-jake img, .portrait, .shot img, .real-card, .msg-card { border-radius: var(--r-lg); box-shadow: none; }
+.tilt { transform: none !important; }
+.device { animation: none !important; }
+
+/* Questions: open-and-close list with thin lines and a plus */
+summary { font-weight: 500; letter-spacing: -.015em; }
+
+/* Form fields */
+.form input, .form textarea, .form select { border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-family: var(--f-body); }
+
+/* Calm motion only: no bounce, no rotate */
+@media (prefers-reduced-motion: no-preference) {
+  .js .wd { transform: translateY(.35em); transition: opacity .7s var(--el-ease), transform .9s var(--el-ease); }
+  .js .rv { transition: opacity .7s var(--el-ease), transform .7s var(--el-ease); transform: translateY(24px); }
+  .js .rv .tick { transition: opacity .5s ease; transform: none; }
+  .svc article:hover .ico { transform: none; }
+  .demo-tabs button[aria-selected="true"] { animation: none; }
+  .kicker::before { animation: none; }
+}
+
+/* ---- Homepage ---- */
+.el-hero { padding-block: clamp(56px, 9vw, 120px) clamp(40px, 6vw, 72px); }
+.el-status { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; color: var(--ink-2); margin-bottom: 36px; }
+.el-status img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.el-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.el-h1 { font-size: clamp(40px, 6.2vw, 82px); line-height: 1.06; letter-spacing: -.035em; max-width: 17ch; }
+.el-soft { color: var(--ink-2); }
+.el-sub { font-size: clamp(18px, 1.9vw, 22px); color: var(--ink-2); max-width: 46ch; margin-top: 28px; }
+.el-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 40px; }
+@media (max-width: 560px) { .el-actions .btn { width: 100%; justify-content: space-between; } .el-actions .btn-ghost { justify-content: center; } }
+
+.el-week-sec { padding-block: 0; }
+.el-window { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-lg); background: var(--panel); color: var(--panel-ink); padding: 40px 24px; }
+@media (min-width: 1024px) { .el-window { padding: 64px; } }
+.el-window::before { content: ""; position: absolute; inset: -30%; z-index: -1; background: radial-gradient(35% 40% at 15% 20%, rgba(92,194,174,.22), transparent 70%), radial-gradient(30% 35% at 85% 75%, rgba(242,196,109,.12), transparent 70%); }
+.el-ring { position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,.08); z-index: -1; }
+.el-w-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
+.el-w-head h2 { font-size: clamp(28px, 3.4vw, 42px); color: var(--panel-ink); }
+.el-w-head p { color: var(--panel-dim); font-size: 17px; max-width: 36ch; }
+.el-days { display: grid; grid-template-columns: repeat(7, minmax(130px, 1fr)); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.el-days::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .el-days { overflow: visible; } }
+.el-day { padding: 0 16px 16px; border-left: 1px solid rgba(255,255,255,.12); scroll-snap-align: start; min-height: 170px; }
+.el-day:first-child { border-left: 0; padding-left: 0; }
+.el-day h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--panel-dim); margin-bottom: 16px; }
+.el-job { font-size: 16px; line-height: 1.4; margin-bottom: 14px; transition: opacity .9s var(--el-ease), color .6s ease; }
+.el-job s { text-decoration: none; }
+.el-job span { display: block; font-size: 13px; font-weight: 600; color: var(--panel-hi); opacity: 0; transition: opacity .6s ease; }
+.el-job.done { color: var(--panel-dim); opacity: .6; }
+.el-job.done s { text-decoration: line-through 1px; }
+.el-job.done span { opacity: 1; }
+.el-w-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); }
+.el-w-foot p { display: flex; align-items: center; gap: 12px; font-size: 18px; }
+.el-w-foot .el-dot { background: var(--panel-hi); }
+.el-w-foot strong { color: var(--panel-hi); }
+.btn-glass { background: rgba(255,255,255,.1); color: var(--panel-ink); border: 1px solid rgba(255,255,255,.18); min-height: 52px; padding: 12px 24px; font-size: 17px; }
+.btn-glass:hover { background: rgba(255,255,255,.16); color: var(--panel-ink); }
+
+.el-two { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 1024px) { .el-two { grid-template-columns: 5fr 7fr; gap: 96px; } }
+.el-photo { border-radius: var(--r-lg); overflow: hidden; max-width: 440px; }
+.el-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
+.el-lead { font-size: 22px; margin-top: 24px; }
+.el-p { color: var(--ink-2); margin-top: 16px; }
+.el-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 32px; font-size: 18px; }
+.el-links a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .3s ease; }
+.el-links a:hover { background-size: 100% 1px; }
+.el-shot { display: block; border-radius: var(--r-lg); overflow: hidden; background: var(--bg-2); margin-top: 40px; transition: transform .3s ease, box-shadow .3s ease; }
+.el-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+@media (hover: hover) { .el-shot:hover { transform: translateY(-4px); box-shadow: var(--shadow-2); } }
+.el-work { display: grid; gap: 32px; margin-top: 40px; }
+@media (min-width: 1024px) { .el-work { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.el-work h3 { font-size: 30px; }
+.el-big { margin-top: 24px; font-size: clamp(52px, 6vw, 76px); font-weight: 500; letter-spacing: -.045em; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.el-big small { display: block; margin-top: 12px; font-size: 17px; letter-spacing: 0; line-height: 1.4; color: var(--ink-2); font-weight: 400; }
+.el-quote { margin: 0; font-size: 21px; line-height: 1.55; }
+.el-quote cite { display: block; margin-top: 16px; font-style: normal; font-size: 16px; color: var(--ink-2); }
+
+.el-list { border-top: 1px solid var(--line); margin-top: 40px; }
+.el-list details { border-bottom: 1px solid var(--line); }
+.el-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 24px; font-size: clamp(20px, 2vw, 24px); font-weight: 500; }
+.el-list summary::-webkit-details-marker { display: none; }
+.el-list summary::after { content: "+"; font-size: 30px; font-weight: 300; line-height: 1; color: var(--ink); transition: transform .4s var(--el-ease); position: static; }
+.el-list details[open] summary::after { content: "+"; transform: rotate(45deg); }
+.el-list details p { color: var(--ink-2); max-width: 62ch; padding-bottom: 24px; margin-top: -6px; }
+.el-packs { margin-top: 40px; }
+.el-packs > p:first-child { color: var(--ink-2); max-width: 70ch; }
+.el-packs .el-links { margin-top: 16px; }
+
+.el-stats { display: grid; gap: 40px; margin-top: 56px; }
+@media (min-width: 640px) { .el-stats { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .el-stats { grid-template-columns: repeat(4, 1fr); } }
+.el-stats > div { border-top: 1px solid var(--line); padding-top: 24px; }
+.el-n { font-size: clamp(56px, 6.4vw, 84px); font-weight: 500; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+.el-acc { color: var(--accent); }
+.el-l { margin-top: 14px; font-size: 17px; color: var(--ink-2); max-width: 24ch; }
+
+.el-rows { border-top: 1px solid var(--line); margin-top: 32px; }
+.el-rows p { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 18px; }
+.el-rows b { font-weight: 600; }
+.el-rows a, .el-rows span { color: var(--ink-2); text-decoration: none; }
+#home #tech-check .tc-list { margin-top: 28px; }
+#home .hi-jake img { width: auto; height: auto; }
+#home > #tech-check { display: block; }
+mark.hl { background: none; color: var(--accent); padding: 0; }
 </style>
 
 </head>
@@ -836,102 +1017,127 @@ footer.site::before { content: ""; position: absolute; top: -1px; left: 0; right
 </nav>
 
 <main class="page" id="home">
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker">For independent shop owners</p>
-      <h1 style="margin-top:16px">Get <mark class="hl">hours back</mark> every week in your shop</h1>
-      <p class="lede">We set up simple helpers that answer customer questions day and night, sort enquiries and keep your shop info up to date, so you can get back to running the shop. Nothing goes out without your OK.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" href="#tech-check">Book a free Shop Tech Check</a>
-        <a class="btn btn-ghost" href="tel:0417813548">Or ring Jake: 0417 813 548</a>
-      </div>
-      <p class="cta-note">A 30-min Zoom call. You leave with a one-page report and 3 time-savers, whether you hire us or not.</p>
-      <p class="jake-line"><img src="/img/jake-mcgrath.jpg" alt="" width="48" height="48">Jake looks at your shop himself, and you can ring him any time.</p>
-      <figure class="mini-quote"><blockquote>“He was patient, explained everything in plain English, and is always a phone call away.”</blockquote><figcaption>Estelle, owner of Julia's Fabric Boutique</figcaption></figure>
-      <ul class="checks">
-        <li><span class="tick">✓</span>Made for owners who aren't "computer people"</li>
-        <li><span class="tick">✓</span>Customers get a reply, even when you're closed</li>
-        <li><span class="tick">✓</span>Everything set up in your name, with no lock-in</li>
-        <li><span class="tick">✓</span>Over Zoom anywhere in Australia, with visits by arrangement</li>
-      </ul>
-    </div>
-    <div class="showcase" aria-label="An example of a customer message answered while the shop is closed">
-      <p class="show-label">While you're closed, the reply's already drafted <span class="demo-tag">Example</span></p>
-      <div class="msg-card" id="hero-card">
-        <div class="msg msg-in"><small>9:14 pm · Customer message</small><p>“Hi, do you have the linen in sage? And are you open Sunday?”</p></div>
-        <div class="msg msg-out"><small><span class="dot" aria-hidden="true"></span><span class="hero-st">Waiting for you at 8 am · Reply drafted for you</span></small><p class="hero-reply">“Hi Sarah! Yes, we've got sage linen in stock, and we're open Sunday 10 to 2. Want us to put some aside?”</p>
-          <div class="post-actions" aria-hidden="true"><span class="ok">Approve</span><span>Edit</span></div></div>
-      </div>
-      <p class="real-cap" style="max-width:440px;margin:12px auto 0;font-size:15px;color:var(--ink-2)">You check it, tap approve, and it's done. This is an example to show how it works, not a real customer.</p>
+<header class="hero el-hero" id="top">
+  <div class="wrap">
+    <p class="el-status"><img src="/img/jake-mcgrath.jpg" alt="" width="40" height="40"><span class="el-dot" aria-hidden="true"></span>Jake is taking new businesses now</p>
+    <h1 class="el-h1">Get your week back. <span class="el-soft">Let AI handle the jobs that eat your day.</span></h1>
+    <p class="el-sub">We set up simple AI helpers that answer missed calls, chase invoices and reply to customers, so small business owners get hours back every week. Nothing goes out without your OK.</p>
+    <div class="el-actions">
+      <a class="btn btn-primary btn-lg" href="#tech-check">Book a free 30-min chat</a>
+      <a class="btn btn-ghost" href="tel:0417813548">Or ring Jake: 0417 813 548</a>
     </div>
   </div>
-  <div class="wrap"><div class="founding"><div class="founding-copy"><p><b class="lead">Founding Shop offer (5 places): 40% off any package.</b> Packages start from A$900 for Founding Shops, plus Care free for 3 months. In return: a short video testimonial and a case study with real numbers.</p><span class="spots">5 Founding places left</span></div><a class="btn btn-primary" href="#tech-check">Start with a Shop Tech Check</a></div></div>
 </header>
 
-<section class="line" id="week">
+<section class="el-week-sec" id="week-back" aria-labelledby="h-week">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker">Where your hours go</p><h2 class="h2">Where does your week actually go?</h2></div>
-    <ul class="checks week-list">
-      <li><span class="tick">✓</span>Answering “are you open?” and “do you have this?” for the hundredth time</li>
-      <li><span class="tick">✓</span>Missing calls while you're serving a customer</li>
-      <li><span class="tick">✓</span>Chasing orders, quotes and unpaid invoices</li>
-      <li><span class="tick">✓</span>Updating your hours on Google, Facebook and your website</li>
-      <li><span class="tick">✓</span>Paying for software you're not sure you need, or can't get out of</li>
-    </ul>
-    <div class="why-box">
-      <p class="kicker">Why now</p>
-      <h3>Are the shops down the road already using AI?</h3>
-      <p>More and more small businesses are using AI to answer customers faster and get through the admin. Customers notice who replies first. You don't need to become a tech expert to keep up. We set it up for you, and you stay in charge.</p>
-      <a class="btn btn-primary" href="#tech-check">See where you stand with a Shop Tech Check</a>
+    <div class="el-window" aria-label="An example week, with jobs being handled one at a time">
+      <span class="el-ring" aria-hidden="true"></span>
+      <div class="el-w-head">
+        <h2 id="h-week">The week given back</h2>
+        <p>An example week in a small business. Watch the jobs get handled, one at a time.</p>
+      </div>
+      <div class="el-days" id="el-days">
+        <div class="el-day"><h3>Mon</h3><p class="el-job"><s>Ring back missed calls</s><span>Handled</span></p><p class="el-job"><s>Answer "are you open?" messages</s><span>Handled</span></p></div>
+        <div class="el-day"><h3>Tue</h3><p class="el-job"><s>Chase unpaid invoices</s><span>Handled</span></p><p class="el-job"><s>Write this week's post</s><span>Handled</span></p></div>
+        <div class="el-day"><h3>Wed</h3><p class="el-job"><s>Reply to the same questions</s><span>Handled</span></p><p class="el-job"><s>Ring back missed calls</s><span>Handled</span></p></div>
+        <div class="el-day"><h3>Thu</h3><p class="el-job"><s>Send invoice reminders</s><span>Handled</span></p><p class="el-job"><s>Update stock on the website</s><span>Handled</span></p></div>
+        <div class="el-day"><h3>Fri</h3><p class="el-job"><s>Answer website enquiries</s><span>Handled</span></p><p class="el-job"><s>Chase unpaid invoices</s><span>Handled</span></p></div>
+        <div class="el-day"><h3>Sat</h3><p class="el-job"><s>Reply to messages after close</s><span>Handled</span></p></div>
+        <div class="el-day"><h3>Sun</h3><p class="el-job"><s>Catch up on emails at night</s><span>Handled</span></p></div>
+      </div>
+      <div class="el-w-foot">
+        <p><span class="el-dot" aria-hidden="true"></span><span>Estelle at Julia's Fabric Boutique says she's saving <strong>10 to 12 hours a week</strong>.</span></p>
+        <a class="btn btn-glass" href="#proof">Read her story</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="line tint in-action" id="in-action">
-  <div class="wrap">
-    <div class="sec-head"><p class="kicker">See it in action</p><h2 class="h2">What your helpers do while you're busy</h2><p class="lede">Watch a few of the helpers we set up. Tap one to see it. These are examples, not real customers.</p></div>
-    <div class="demo-tabs" role="tablist" aria-label="Examples">
-      <button type="button" role="tab" data-scene="call" aria-selected="true"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Missed call</button>
-      <button type="button" role="tab" data-scene="chat" aria-selected="false"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>Website chat</button>
-      <button type="button" role="tab" data-scene="paid" aria-selected="false"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Unpaid invoice</button>
-      <button type="button" role="tab" data-scene="post" aria-selected="false"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>New stock post</button>
-    </div>
-    <div class="stage-wrap">
-      <div class="device" aria-hidden="true"><div class="screen"><div class="screen-top"></div><div class="feed"></div></div></div>
-      <div class="stage-cap" aria-live="polite"><h3 class="st-h"></h3><p class="st-p"></p><ul class="steps-mini"></ul>
-        <p class="stage-note">Nothing goes out without your OK, unless you've approved the wording first, like the missed-call text.</p>
-        <p style="margin-top:20px"><a class="btn btn-primary" href="#tech-check">Find out what we'd set up for you</a></p></div>
+<section class="line" id="hi-jake">
+  <div class="wrap el-two">
+    <div class="el-photo"><img loading="lazy" decoding="async" src="/img/jake-mcgrath.jpg" alt="Jake McGrath, founder of Second Wind Integration" width="720" height="828"></div>
+    <div>
+      <p class="kicker">About</p>
+      <h2 class="h2">A real person, who picks up the phone</h2>
+      <p class="el-lead">I'm Jake McGrath. I started Second Wind because I kept seeing good business owners buried in admin and sold tech they didn't need.</p>
+      <p class="el-p">We work with businesses all over Australia over Zoom. We do the techy bits, you approve everything, and you're never locked in.</p>
+      <p class="el-links"><a href="#about">Watch my one-minute intro →</a><a href="tel:0417813548">Ring Jake: 0417 813 548</a></p>
     </div>
   </div>
 </section>
 
-<section class="line tint" id="packages">
+<section class="line" id="proof">
   <div class="wrap">
-    <div class="sec-head"><p class="kicker">Packages</p><h2 class="h2">Three ways we can help</h2><p class="lede">Pick the one that fits, or we'll recommend one after your Tech Check.</p></div>
-    <div class="tiers">
-      <div class="tier"><h3>Kickstart</h3><p class="muted">One helper for your biggest headache, like customer emails, social posts, missed-call text back or chasing unpaid invoices.</p></div>
-      <div class="tier feat"><span class="badge">Most popular</span><h3>Shop Assistant</h3><p class="muted">A website chat helper and missed-call text back, plus customer replies, posts and paperwork drafted for you.</p></div>
-      <div class="tier"><h3>Online Shop</h3><p class="muted">A new website and online shop with your products loaded and a chat helper, plus posts to tell people about it.</p></div>
+    <p class="kicker">Past projects</p>
+    <h2 class="h2">What it looks like in a real shop</h2>
+    <a class="el-shot" href="#projects"><img loading="lazy" decoding="async" src="/img/julias-fabric-website.jpg" alt="The Julia's Fabric Boutique website we built" width="1400" height="763"></a>
+    <div class="el-work">
+      <div>
+        <h3>Julia's Fabric Boutique</h3>
+        <p class="el-p">Our first shop. A new website and online shop, weekly posts, and helpers that take the repeat jobs.</p>
+        <!-- Estelle's own figure, given to Jake on 12 Nov 2026. Keep it in her words ("says"). -->
+        <p class="el-big" id="julia-result"><span data-el-count="10">10</span>–<span data-el-count="12">12</span><small>hours a week Estelle says she's saving</small></p>
+      </div>
+      <div>
+        <blockquote class="el-quote">"Now our posts go out every week, and I just check them and press approve. He was patient, explained everything in plain English, and is always a phone call away."<cite>Estelle, owner of Julia's Fabric Boutique</cite></blockquote>
+        <p class="el-links"><a href="#projects">Read Estelle's story →</a></p>
+      </div>
     </div>
-    <div class="from-price"><p><b>From A$900 for Founding Shops.</b> Founding Shops get 40% off any package, plus Care free for 3 months.</p><a href="#pack">See full prices and what's included →</a></div>
+  </div>
+</section>
+
+<section class="line" id="packages">
+  <div class="wrap">
+    <p class="kicker">What we do</p>
+    <h2 class="h2">Helpers for the jobs that eat your day</h2>
+    <p class="lede">Each one is set up for you, in your business's own words, and you approve everything before it goes out.</p>
+    <div class="el-list">
+      <details open><summary>Missed-call text back</summary><p>Miss a call while you're serving and the caller gets a friendly text straight away, so they don't ring the next business.</p></details>
+      <details><summary>Website chat helper</summary><p>Answers the everyday questions on your website day and night, in your words, and passes anything tricky to you.</p></details>
+      <details><summary>Invoice reminders</summary><p>Polite reminders go out from Xero or MYOB, in your name, so you get paid without the awkward chasing.</p></details>
+      <details><summary>Customer replies and social posts</summary><p>Replies and posts are written in your voice and wait for your OK. Snap a photo of new stock and the post is done for you.</p></details>
+      <details><summary>Websites and online shops</summary><p>A clear, modern website or online shop in your name, with the upkeep handled on a month-to-month Care plan.</p></details>
+      <details><summary>Free Shop Tech Check</summary><p>A 30-min Zoom call where we look at your logins, software bills and where your time goes. You get a one-page report to keep, whether you go ahead or not.</p></details>
+    </div>
+    <div class="el-packs">
+      <p><b>Three packages:</b> Kickstart, Shop Assistant and Online Shop. From A$900 for Founding Shops, which get 40% off any package (5 places).</p>
+      <p class="el-links"><a href="#services">See everything we do →</a><a href="#prices">See prices and what's included →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="line" id="numbers" aria-labelledby="h-num">
+  <div class="wrap">
+    <p class="kicker">The numbers</p>
+    <h2 class="h2" id="h-num">Small promises we keep</h2>
+    <div class="el-stats">
+      <div><p class="el-n el-acc"><span data-el-count="10">10</span>–<span data-el-count="12">12</span></p><p class="el-l">hours a week Estelle says she's saving</p></div>
+      <div><p class="el-n"><span data-el-count="30">30</span></p><p class="el-l">minutes in your free Zoom chat</p></div>
+      <div><p class="el-n"><span data-el-count="60">60</span></p><p class="el-l">day promise: if it isn't saving you time, we keep working on it at no charge</p></div>
+      <div><p class="el-n"><span data-el-count="5">5</span></p><p class="el-l">Founding Shop places at 40% off</p></div>
+    </div>
   </div>
 </section>
 
 <section class="line" id="tech-check">
   <div class="wrap est">
     <div>
-      <p class="kicker">The easy first step</p>
-      <h2 class="h2" style="margin-top:14px">Book your free Shop Tech Check</h2>
-      <p class="lede" style="margin-top:16px">In a 30-min Zoom call, we look at your accounts, contracts, software bills and where your time goes. Then you get a one-page report, with what to fix first, that's yours to keep, whether you go ahead or not.</p>
+      <p class="kicker">Get in touch</p>
+      <h2 class="h2">Let's find your hours</h2>
+      <p class="lede" style="margin-top:16px">Book a free Shop Tech Check: a 30-min Zoom chat where we look at your week together and point out the jobs a helper could take off your hands. You get a one-page report to keep, whether you go ahead or not.</p>
       <ul class="checks tc-list">
         <li><span class="tick">✓</span>Who owns your logins, and anything you're locked into</li>
         <li><span class="tick">✓</span>What you pay for software each month, and what you could cancel</li>
         <li><span class="tick">✓</span>Where your hours are going, and which jobs we could take off your plate</li>
         <li><span class="tick">✓</span>3 time-savers you can start on straight away</li>
       </ul>
+      <div class="el-rows">
+        <p><b>Phone</b><a href="tel:0417813548">0417 813 548</a></p>
+        <p><b>Email</b><a href="mailto:jake@secondwindintegration.com">jake@secondwindintegration.com</a></p>
+        <p><b>Where</b><span>All over Australia, over Zoom</span></p>
+      </div>
       <p class="alt-link">Rather pick a time yourself? <a href="#zoom-chat">Choose a time on the calendar</a>.</p>
-      <p class="alt-link">Everything we set up comes with our <a href="#prices">60-day promise</a>: if it isn't saving you time, we keep working on it at no charge.</p>
     </div>
     <form class="form lead-form" id="home-form" name="techcheck-enquiry" method="POST" action="/enquiry.html" data-netlify="true" netlify-honeypot="company" data-src="techcheck" aria-label="Book a Shop Tech Check" novalidate>
       <input type="hidden" name="form-name" value="techcheck-enquiry">
@@ -953,56 +1159,6 @@ footer.site::before { content: ""; position: absolute; top: -1px; left: 0; right
       <small>Free, done over Zoom, with no obligation. See the <a href="#privacy">privacy policy</a>.</small>
       <div class="thanks" hidden></div>
     </form>
-  </div>
-</section>
-
-<section class="line tint" id="proof">
-  <div class="wrap">
-    <div class="sec-head"><p class="kicker">Proof, not promises</p><h2 class="h2">What we set up for our first shop</h2></div>
-    <div class="proof">
-      <div class="showcase real" style="max-width:none" aria-label="A real Facebook post from Julia's Fabric Boutique">
-        <div class="real-card">
-          <div class="real-top"><span class="dot" aria-hidden="true"></span><small id="approve-status">Drafted for you. Ready for your OK</small></div>
-          <img class="real-post-img" id="img-post" loading="lazy" decoding="async" src="/img/julia-facebook-post.jpg" alt="Julia's Fabric Boutique on Facebook: We have a new website! Showing their sewing patterns, now sold online" width="760" height="913">
-          <div class="post-actions" id="approve-demo" aria-hidden="true" title="Demonstration only"><span class="ok">Approve</span><span>Edit</span></div>
-        </div>
-        <p class="real-cap">A real post from Julia's Fabric Boutique, announcing the new website and online shop we built. The Approve button is a demonstration of what you'd see.</p>
-      </div>
-      <div>
-        <ul class="checks proof-list">
-          <li><span class="tick">✓</span>A brand-new website and online shop, something the owner thought would always be too hard</li>
-          <li><span class="tick">✓</span>Facebook posts now go out every week</li>
-          <li><span class="tick">✓</span>Each post is checked and approved in a few minutes</li>
-        </ul>
-        <!-- Estelle's own figure, given to Jake on 12 Nov 2026. Keep it in her words ("says"). -->
-        <div class="from-price" id="julia-result"><p><b>10 to 12 hours a week back.</b> That's how much time Estelle says she's saving since we set up her shop.</p></div>
-        <blockquote>"Now our posts go out every week, and I just check them and press approve. He was patient, explained everything in plain English, and is always a phone call away."<footer>Estelle, owner of Julia's Fabric Boutique</footer></blockquote>
-        <p style="margin-top:14px;font-size:17px"><a href="#projects">Read Estelle's story →</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="line" id="hi-jake">
-  <div class="wrap hi-jake">
-    <img loading="lazy" decoding="async" src="/img/jake-mcgrath.jpg" alt="Jake McGrath, founder of Second Wind Integration" width="240" height="276" loading="lazy">
-    <div>
-      <p class="kicker">Hi, I'm Jake</p>
-      <h2 class="h2" style="margin-top:14px">A real person you can ring</h2>
-      <p class="lede" style="margin-top:16px">I'm Jake McGrath. We work with shops all over Australia over Zoom. I started Second Wind because I kept seeing good shop owners buried in admin and sold tech they didn't need. We do the techy bits, you stay in charge, and we never lock you in.</p>
-      <div class="tease-btns"><a class="btn btn-primary" href="tel:0417813548">Ring Jake: 0417 813 548</a><a class="btn btn-ghost" href="#about">More about Jake</a></div>
-      <p class="alt-link">Got a question first? <a href="#faq">See common questions</a>.</p>
-    </div>
-  </div>
-</section>
-
-
-<section class="line">
-  <div class="wrap">
-    <div class="teaser">
-      <div><h3>Find out where your hours are going</h3><p>Start with a free Shop Tech Check, a 30-min Zoom call with Jake.</p></div>
-      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#tech-check">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
-    </div>
   </div>
 </section>
 </main>
@@ -2109,18 +2265,38 @@ footer.site::before { content: ""; position: absolute; top: -1px; left: 0; right
     words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'wd'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--w', i); s.textContent = w; h.appendChild(s); if (i < words.length - 1) h.appendChild(document.createTextNode(' ')); });
     hio.observe(h); });
   if (!fine) return;
-  // Gentle 3D tilt on the example card and the phone demo
-  document.querySelectorAll('.msg-card, .device, .real-card').forEach(c => { c.classList.add('tilt');
-    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      c.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); });
-    c.addEventListener('pointerleave', () => { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); }); });
-  // Main buttons lean a little towards the pointer
-  document.querySelectorAll('.btn-lg.btn-primary').forEach(b => {
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${((e.clientX - r.left) / r.width - .5) * 8}px, ${((e.clientY - r.top) / r.height - .5) * 6 - 2}px)`; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; }); });
-  // Hero colour wash drifts a touch as you scroll
-  let raf = 0; addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0;
-    document.querySelectorAll('.page:not([hidden]) .hero-grid > .showcase').forEach(s => { if (getComputedStyle(s).position !== 'sticky') s.style.translate = `0 ${Math.min(scrollY, 600) * -0.06}px`; }); }); }, { passive: true });
+})();
+</script>
+<script>
+/* Elegant 2026-12: the week given back (jobs handled one at a time) and count-up numbers. Calm, and off for reduced motion. */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const days = document.getElementById('el-days');
+  if (days) {
+    const jobs = [...days.querySelectorAll('.el-job')];
+    if (calm || !('IntersectionObserver' in window)) jobs.forEach(j => j.classList.add('done'));
+    else {
+      const order = jobs.map((_, i) => i).sort(() => Math.random() - .5);
+      let i = 0;
+      const run = () => {
+        if (i >= order.length) return;
+        const j = jobs[order[i++]];
+        if (innerWidth < 1024) { const col = j.closest('.el-day'); days.scrollTo({ left: col.offsetLeft - days.offsetLeft, behavior: 'smooth' }); }
+        j.classList.add('done'); setTimeout(run, 2200);
+      };
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(run, 900); } }, { threshold: .4 });
+      io.observe(days);
+    }
+  }
+  const nums = document.querySelectorAll('[data-el-count]');
+  if (calm || !('IntersectionObserver' in window)) return;
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, end = +el.dataset.elCount, t0 = performance.now(), dur = 1600;
+    const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    el.textContent = '0'; requestAnimationFrame(step);
+  }), { threshold: .6 });
+  nums.forEach(n => cio.observe(n));
 })();
 </script>
 </body>

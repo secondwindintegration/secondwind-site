@@ -11,7 +11,7 @@ PAGES = {
     'prices': ('How pricing works | Second Wind Integration',
                'How our pricing works: a free Shop Tech Check over Zoom, then a written quote for your business. 50% deposit, no lock-in, Care plans month to month. Founding Shop places available.'),
     'projects': ('Past projects | Second Wind Integration',
-                 "What we set up for Julia's Fabric Boutique: a new website and online shop, and weekly Facebook posts the owner checks and approves in a few minutes."),
+                 "What we set up and look after for Julia's Fabric Boutique: a new website and online shop, online bookings, rewards, email list, weekly posts and cart reminders."),
     'about': ('About Jake | Second Wind Integration',
               'Meet Jake McGrath from Second Wind Integration. We help shop owners all over Australia get hours back every week, over Zoom, and you can always ring us.'),
     'contact': ('Contact Jake | Second Wind Integration',

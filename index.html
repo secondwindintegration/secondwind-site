@@ -989,10 +989,22 @@ summary { font-weight: 500; letter-spacing: -.015em; }
   .el-hero-grid .el-h1 { font-size: clamp(44px, 3.9vw, 58px); max-width: none; }
   .el-hero-art { display: block; position: relative; color: inherit; text-decoration: none; }
   .el-hero-art img { display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(20, 32, 31, .35); }
-  .el-hero-note { position: absolute; left: -28px; bottom: 28px; display: block; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; font-size: 15px; color: var(--ink-2); box-shadow: 0 18px 40px -20px rgba(20, 32, 31, .35); }
-  .el-hero-note b { display: block; font-size: 20px; color: var(--accent); font-weight: 600; letter-spacing: -.01em; }
+  .el-hero-note { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-top: 18px; padding-left: 4px; font-size: 16px; color: var(--ink-2); }
+  .el-hero-note b { font-size: 20px; color: var(--accent); font-weight: 600; letter-spacing: -.01em; }
 }
 .el-for { color: var(--ink); font-weight: 600; }
+.proj-grid { display: grid; gap: 0 40px; margin-top: 36px; }
+@media (min-width: 760px) { .proj-grid { grid-template-columns: 1fr 1fr; } }
+.proj-grid article { padding: 22px 0; border-top: 1px solid var(--line); }
+.proj-grid h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+.proj-grid p { margin-top: 6px; color: var(--ink-2); font-size: 18px; }
+.case-care { display: grid; gap: 28px; }
+@media (min-width: 900px) { .case-care { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
+.care-list { list-style: none; margin: 0; padding: 0; }
+.care-list li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--line); font-size: 18px; }
+.care-list li::before { content: "✓"; position: absolute; left: 4px; top: 14px; color: var(--accent); font-weight: 700; }
+.email-line { margin-top: 14px; font-size: 17px; color: var(--ink-2); }
+.email-line a { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 mark.hl { background: none; color: var(--accent); padding: 0; }
 /* Pricing on request: numbered steps */
 .el-how { list-style: none; padding: 0; margin: 8px 0 40px; border-top: 1px solid var(--line); }
@@ -1541,6 +1553,39 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     </div>
   </div>
 </section>
+<section class="line" id="julia-setup" aria-labelledby="h-setup">
+  <div class="wrap">
+    <p class="kicker">What we set up</p>
+    <h2 class="h2" id="h-setup">Everything Julia's Fabric runs on now</h2>
+    <p class="lede" style="margin-top:16px">One shop, set up step by step, all in the owner's name. Here's what's working for them today.</p>
+    <div class="proj-grid">
+      <article><h3>A new website</h3><p>Rebuilt from scratch, easy to read on a phone, with opening hours and shop news kept up to date.</p></article>
+      <article><h3>An online shop</h3><p>Fabric sold by the length, plus sewing patterns, with secure checkout and payments through Square. Postage, free postage on bigger orders and free pick-up from the shop are all worked out at checkout.</p></article>
+      <article><h3>Online bookings</h3><p>Customers book their spot at Sew Time, the shop's sewing group, straight from the website.</p></article>
+      <article><h3>A rewards program</h3><p>Julia's Rewards: customers earn points online and in store, and get money off their next fabric.</p></article>
+      <article><h3>An email list</h3><p>A sign-up on the website and a monthly email about new fabric, Sew Time dates and offers.</p></article>
+      <article><h3>Weekly social posts</h3><p>Facebook posts drafted for the owner each week. She checks them and presses approve.</p></article>
+      <article><h3>Cart reminder emails</h3><p>If someone leaves fabric in their cart, they get one friendly reminder, so fewer sales slip away.</p></article>
+      <article><h3>Found on Google</h3><p>Every fabric and pattern has its own page that Google can show in search, with the shop's details and opening hours.</p></article>
+    </div>
+  </div>
+</section>
+<section class="line" id="julia-care" aria-labelledby="h-care">
+  <div class="wrap case-care">
+    <div>
+      <p class="kicker">Looking after it</p>
+      <h2 class="h2" id="h-care">We didn't set it up and walk away</h2>
+      <p class="lede" style="margin-top:16px">A shop keeps changing, so we keep looking after the website and online shop. The owner rings or messages, and we handle it.</p>
+    </div>
+    <ul class="care-list">
+      <li>New fabrics and patterns added to the online shop</li>
+      <li>Opening hours, holiday closures and Sew Time dates kept current</li>
+      <li>Checkout, payments and emails checked so orders keep coming through</li>
+      <li>Regular improvements, like the Google shop pages and cart reminders added in November</li>
+      <li>Help over the phone whenever something's unclear</li>
+    </ul>
+  </div>
+</section>
 <!-- Testimonial cards: hidden while Estelle is our only testimonial (her words are already in the story above).
      When a second real client agrees to share their words, add their card below and remove "hidden". -->
 <section class="line" id="kind-words" aria-labelledby="h-words" hidden>
@@ -1608,7 +1653,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <p class="kicker">Contact</p>
     <h1 class="h2" style="margin-top:14px">Ring us, or we'll ring you</h1>
     <p class="lede" style="margin-top:16px">Start with a free Shop Tech Check: a 30-min Zoom call with no obligation. We'll tell you honestly whether we can help. If we can't, we'll point you to someone who can, including free government programs.</p>
-    <div class="tease-btns" style="margin-top:24px"><a class="btn btn-primary" href="tel:0417813548">Ring 0417 813 548</a><a class="btn btn-ghost" href="#callback">Book a call back</a><a class="btn btn-ghost" href="mailto:jake@secondwindintegration.com">jake@secondwindintegration.com</a></div>
+    <div class="tease-btns" style="margin-top:24px"><a class="btn btn-primary" href="tel:0417813548">Ring 0417 813 548</a><a class="btn btn-ghost" href="#callback">Book a call back</a><a class="btn btn-ghost" href="mailto:jake@secondwindintegration.com?subject=Enquiry%20from%20the%20Second%20Wind%20website">Email Jake</a></div>
+    <p class="email-line">Or email us at <a href="mailto:jake@secondwindintegration.com?subject=Enquiry%20from%20the%20Second%20Wind%20website">jake@secondwindintegration.com</a></p>
     <h3 class="h2" id="zoom-chat" style="font-size:clamp(24px,3vw,30px);margin-top:44px">Or pick a time for your free Shop Tech Check</h3>
     <ol class="expect">
       <li><p><b style="color:var(--ink)">Pick a day and time below</b> that suits you. We'll meet you on Zoom, and you'll get the link by email.</p></li>

@@ -119,6 +119,7 @@ button.btn-primary:focus { color: var(--accent-ink); }
 .menu-btn[aria-expanded="true"] .icon-close { display: block; }
 .nav-cta { color: var(--accent-ink); background: var(--accent); }
 .nav-cta-break { display: none; }
+.nav-cta-free { display: none; }
 @media (max-width: 1180px) { .nav-phone { display: none; } }
 @media (max-width: 1080px) {
   .menu-btn { display: inline-flex; }
@@ -148,6 +149,8 @@ button.btn-primary:focus { color: var(--accent-ink); }
   .nav a.nav-cta { flex-direction: column; gap: 1px; white-space: normal; text-align: center; font-size: 14px; line-height: 1.15; padding: 7px 12px; min-height: 48px; }
   .nav-cta-label { display: block; text-align: center; white-space: normal; }
   .nav-cta-break { display: block; }
+  .nav-cta-book { display: none; }
+  .nav-cta-free { display: inline; }
 }
 .cta-note { margin-top: 12px; color: var(--ink-2); font-size: 17px; max-width: 42ch; }
 
@@ -804,7 +807,7 @@ footer.site::before { content: ""; position: absolute; top: -1px; left: 0; right
 /* ==== Elegant 2026-12 (Jake approved, after tygn.com.au): lighter type, softer shapes, lists instead of boxes, calm motion ==== */
 :root {
   --bg: #ffffff; --bg-2: #f5f7f6; --surface: #ffffff;
-  --ink: #14201f; --ink-2: #55625f; --line: #e3e8e6;
+  --ink: #14201f; --ink-2: #3f4a48; --line: #e3e8e6;
   --accent: #0e6b5c;      /* eucalyptus: the one accent */
   --accent-ink: #ffffff;
   --accent-soft: #e8f1ee;
@@ -979,6 +982,17 @@ summary { font-weight: 500; letter-spacing: -.015em; }
 #home > #tech-check { display: block; }
 .el-ring-line { margin-top: 20px; font-size: 17px; color: var(--ink-2); }
 .el-ring-line a { color: var(--ink); font-weight: 600; }
+/* Hero picture beside the words on wide screens only (phones keep the clean first screen) */
+.el-hero-art { display: none; }
+@media (min-width: 1100px) {
+  .el-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+  .el-hero-grid .el-h1 { font-size: clamp(44px, 3.9vw, 58px); max-width: none; }
+  .el-hero-art { display: block; position: relative; color: inherit; text-decoration: none; }
+  .el-hero-art img { display: block; width: 100%; height: auto; border-radius: 28px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(20, 32, 31, .35); }
+  .el-hero-note { position: absolute; left: -28px; bottom: 28px; display: block; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; font-size: 15px; color: var(--ink-2); box-shadow: 0 18px 40px -20px rgba(20, 32, 31, .35); }
+  .el-hero-note b { display: block; font-size: 20px; color: var(--accent); font-weight: 600; letter-spacing: -.01em; }
+}
+.el-for { color: var(--ink); font-weight: 600; }
 mark.hl { background: none; color: var(--accent); padding: 0; }
 /* Pricing on request: numbered steps */
 .el-how { list-style: none; padding: 0; margin: 8px 0 40px; border-top: 1px solid var(--line); }
@@ -1093,22 +1107,28 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <div class="nav-right">
       <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links"><svg class="icon-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="icon-close" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="menu-label">Menu</span></button>
       <a class="nav-phone" href="tel:0417813548" style="text-decoration:none">Call Jake<b>0417 813 548</b></a>
-      <a class="btn btn-primary nav-cta" href="#zoom-chat"><span class="nav-cta-label">Book a free <br class="nav-cta-break">Tech Check</span></a>
+      <a class="btn btn-primary nav-cta" href="#zoom-chat"><span class="nav-cta-label"><span class="nav-cta-book">Book a free </span><span class="nav-cta-free">Free </span>Shop <br class="nav-cta-break">Tech Check</span></a>
     </div>
   </div>
 </nav>
 
 <main class="page" id="home">
 <header class="hero el-hero" id="top">
-  <div class="wrap">
-    <p class="el-status"><img src="/img/jake-mcgrath.jpg" alt="" width="40" height="40"><span class="el-dot" aria-hidden="true"></span>Jake is taking new businesses now</p>
+  <div class="wrap el-hero-grid">
+    <div class="el-hero-copy">
+    <p class="el-status"><img src="/img/jake-mcgrath.jpg" alt="" width="40" height="40"><span class="el-dot" aria-hidden="true"></span>Jake is taking on new shops now</p>
     <h1 class="el-h1">Get your week back. <span class="el-soft">Let AI handle the jobs that eat your day.</span></h1>
-    <p class="el-sub">We set up simple AI helpers that answer missed calls, chase invoices and reply to customers, so small business owners get hours back every week. Nothing goes out without your OK.</p>
+    <p class="el-sub"><b class="el-for">For independent Aussie shops.</b> We set up simple AI helpers that answer missed calls, chase invoices and reply to customers, so you get hours back every week. Nothing goes out without your OK.</p>
     <div class="el-actions">
-      <a class="btn btn-primary btn-lg" href="#tech-check">Book a free 30-min chat</a>
+      <a class="btn btn-primary btn-lg" href="#tech-check">Book a free Shop Tech Check</a>
       <a class="btn btn-ghost" href="/free-ai-guide.pdf" target="_blank" rel="noopener">Get the free AI guide (PDF)</a>
     </div>
-    <p class="el-ring-line">Rather talk now? Ring Jake on <a href="tel:0417813548">0417 813 548</a>.</p>
+    <p class="el-ring-line">Your first helper is up and running within 2 weeks of your go-ahead. Rather talk now? Ring Jake on <a href="tel:0417813548">0417 813 548</a>.</p>
+    </div>
+    <a class="el-hero-art" href="#julia" aria-label="See what we set up for Julia's Fabric Boutique">
+      <img src="/img/julias-fabric-website.jpg" alt="The new Julia's Fabric Boutique website we built, with its online shop" width="1400" height="763" fetchpriority="high">
+      <span class="el-hero-note"><b>10–12 hours a week back</b>Estelle, Julia's Fabric Boutique</span>
+    </a>
   </div>
 </header>
 
@@ -1120,7 +1140,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <p class="el-lead">Missed calls, unpaid invoices, the same customer questions over and over. Jake explains, in under a minute, how we take those jobs off your plate.</p>
       <p class="el-p">The video plays without sound and has captions. Tap it for sound.</p>
       <details class="el-tx"><summary>Read what Jake says</summary><p>Hi, I'm Jake McGrath from Second Wind. I help small business owners get hours back every week, using AI to do the jobs that eat your nights. Things like answering missed calls, chasing unpaid invoices, and replying to the same customer questions over and over. I set it all up for you. You don't need to be good with computers, and you stay in charge of everything. The first shop I did this for was a small fabric boutique. The owner's now saving 10 to 12 hours a week. If you're running a business and you're flat out, book a free 30-minute chat on Zoom. No pressure, we'll just look at where your time's going.</p></details>
-      <p class="el-links"><a href="#tech-check">Book a free 30-min chat →</a><a href="#about">More about Jake →</a></p>
+      <p class="el-links"><a href="#tech-check">Book a free Shop Tech Check →</a><a href="#about">More about Jake →</a></p>
     </div>
     <div class="el-phone">
       <video id="home-video" controls muted playsinline loop preload="metadata" poster="/img/meet-jake-reel-poster.jpg" width="1080" height="1920" aria-label="Video with captions: Jake McGrath explains how Second Wind takes missed calls, invoice chasing and customer questions off your plate">
@@ -1203,7 +1223,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <details><summary>Free Shop Tech Check</summary><p>A 30-min Zoom call where we look at your logins, software bills and where your time goes. You get a one-page report to keep, whether you go ahead or not.</p></details>
     </div>
     <div class="el-packs">
-      <p><b>Pricing on request:</b> after your free chat we send a written quote for just what you need. Founding Shops get a special founding-member price on their setup (5 places).</p>
+      <p><b>Pricing on request:</b> after your free Shop Tech Check we send a written quote for just what you need. Founding Shops get a special founding-member price on their setup (5 places).</p>
       <p class="el-links"><a href="#services">See everything we do →</a><a href="#prices">See how pricing works →</a></p>
     </div>
   </div>
@@ -1212,12 +1232,12 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 <section class="line" id="numbers" aria-labelledby="h-num">
   <div class="wrap">
     <p class="kicker">The numbers</p>
-    <h2 class="h2" id="h-num">Small promises we keep</h2>
+    <h2 class="h2" id="h-num">Promises we keep</h2>
     <div class="el-stats">
-      <div><p class="el-n el-acc"><span data-el-count="10">10</span>–<span data-el-count="12">12</span></p><p class="el-l">hours a week Estelle says she's saving</p></div>
-      <div><p class="el-n"><span data-el-count="30">30</span></p><p class="el-l">minutes in your free Zoom chat</p></div>
+      <div><p class="el-n el-acc"><span data-el-count="2">2</span></p><p class="el-l">weeks from your go-ahead to your first helper up and running</p></div>
       <div><p class="el-n"><span data-el-count="60">60</span></p><p class="el-l">day promise: if it isn't saving you time, we keep working on it at no charge</p></div>
-      <div><p class="el-n"><span data-el-count="5">5</span></p><p class="el-l">Founding Shop places at a special founding-member price</p></div>
+      <div><p class="el-n"><span data-el-count="1">1</span></p><p class="el-l">business day, at most, to hear back from us after any call or email</p></div>
+      <div><p class="el-n">0</p><p class="el-l">lock-in contracts. Care plans are month to month</p></div>
     </div>
   </div>
 </section>
@@ -1251,7 +1271,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <label>Your business<input name="business" autocomplete="organization" required></label>
       <label>Phone or email<input name="contact" autocomplete="tel" required></label>
       <label>What would you most like off your plate? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering the same customer questions"></textarea></label>
-      <button class="btn btn-primary btn-lg" type="submit">Book my free Tech Check</button>
+      <button class="btn btn-primary btn-lg" type="submit">Book my free Shop Tech Check</button>
       <p class="next-title">What happens next</p>
       <ol class="next-steps" aria-label="What happens next">
         <li><b>Jake gets in touch by the next business day to find a time.</b></li>
@@ -1341,7 +1361,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
           <div><b id="out-d">58</b><span>full working days a year</span></div>
         </div>
         <p style="font-size:16px;color:var(--ink-2)">This is a rough estimate, not a promise. A Shop Tech Check looks at your real week and gives you a proper answer.</p>
-        <a class="btn btn-primary btn-lg" href="#zoom-chat">Get my free Tech Check</a>
+        <a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a>
       </div>
     </div>
   </div>
@@ -1409,12 +1429,12 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <p class="lede">Every business is different, so we quote for yours. You'll know the full price before we start, agreed in writing, with no surprise bills.</p>
     </div>
     <ol class="el-how">
-      <li><span class="el-step">1</span><div><h3>Free 30-min chat</h3><p>We have a Shop Tech Check together over Zoom. We look at your logins, any lock-in contracts, what you pay for software and where your time goes. You keep the one-page report and 3 time-savers, whether you go ahead or not.</p></div></li>
+      <li><span class="el-step">1</span><div><h3>Free Shop Tech Check</h3><p>A 30-min Zoom call together. We look at your logins, any lock-in contracts, what you pay for software and where your time goes. You keep the one-page report and 3 time-savers, whether you go ahead or not.</p></div></li>
       <li><span class="el-step">2</span><div><h3>A written quote for your business</h3><p>After your chat we send a written quote for just the helpers that would save you the most time. No pressure, and no obligation.</p></div></li>
-      <li><span class="el-step">3</span><div><h3>A 50% deposit books your start</h3><p>The other 50% is due at handover, once everything is set up and you've been shown how it works.</p></div></li>
+      <li><span class="el-step">3</span><div><h3>A 50% deposit books your start</h3><p>Your first helper is up and running within 2 weeks of your go-ahead, once we have your logins. The other 50% is due at handover, once everything is set up and you've been shown how it works.</p></div></li>
       <li><span class="el-step">4</span><div><h3>Care, if you'd like it</h3><p>After your support period, a month-to-month Care plan keeps everything running and updated. Cancel with 30 days' notice.</p></div></li>
     </ol>
-    <div class="el-actions"><a class="btn btn-primary btn-lg" href="#zoom-chat">Get a quote: book the free chat</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+    <div class="el-actions"><a class="btn btn-primary btn-lg" href="#zoom-chat">Get a quote: book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
 
     <h3 class="tier-group">What we can set up</h3>
     <div class="tiers">
@@ -1422,10 +1442,10 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <div class="tier feat"><span class="badge">Most popular</span><h3>Shop Assistant</h3><p class="muted">Best for owners doing admin at night.</p><ul class="checks"><li><span class="tick">✓</span>Website chat helper and missed-call text back</li><li><span class="tick">✓</span>Helpers for email replies, social posts and paperwork</li><li><span class="tick">✓</span>Saved replies to your top customer questions, ready for your OK</li><li><span class="tick">✓</span>Review requests and review replies drafted for you</li><li><span class="tick">✓</span>Training, a printed guide and 60 days of support</li></ul></div>
       <div class="tier"><h3>Online Shop</h3><p class="muted">Best for shops that aren't selling online yet.</p><ul class="checks"><li><span class="tick">✓</span>A new website and online shop, with your products loaded</li><li><span class="tick">✓</span>Your Google Business Profile set up</li><li><span class="tick">✓</span>A social posts helper and a website chat helper</li><li><span class="tick">✓</span>Training and 60 days of support</li></ul></div>
     </div>
-    <p class="fine">We can also tidy up your Google Business Profile and reviews (our Local Visibility Pack), or build a simple website on its own. Just ask in your free chat.</p>
+    <p class="fine">We can also tidy up your Google Business Profile and reviews (our Local Visibility Pack), or build a simple website on its own. Just ask in your free Shop Tech Check.</p>
     <p class="fine"><b>Your own software:</b> most helpers run on software you pay for directly, in your own name, such as an AI subscription or a website plan. Your quote tells you the exact monthly amount, so nothing is hidden.</p>
 
-    <div class="founding" id="founding"><div class="founding-copy"><p><b class="lead">Founding Shop offer (5 places): a special founding-member price on your setup, plus Care free for 3 months.</b> In return: a short video testimonial and a case study with real numbers.</p><span class="spots">5 Founding places left</span></div><a class="btn btn-primary" href="#zoom-chat">Book the free chat</a></div>
+    <div class="founding" id="founding"><div class="founding-copy"><p><b class="lead">Founding Shop offer (5 places): a special founding-member price on your setup, plus Care free for 3 months.</b> In return: a short video testimonial and a case study with real numbers.</p><span class="spots">5 Founding places left</span></div><a class="btn btn-primary" href="#zoom-chat">Book a free Shop Tech Check</a></div>
     <div class="promise"><span class="tick" style="width:36px;height:36px;font-size:20px">✓</span><div><b>Our promise</b><p class="muted">If something we set up isn't saving you time within 60 days, we'll keep working on it at no charge until it does. This is on top of your rights under Australian Consumer Law.</p></div></div>
     <div style="margin-top:44px">
       <h3 style="font-size:24px;margin-bottom:6px">What you get at handover</h3>
@@ -1474,8 +1494,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <details><summary>Who owns the accounts?</summary><p>You do. Everything is set up in your name, with your logins.</p></details>
       <details><summary>Am I locked in?</summary><p>No. Everything is set up in your name, with your logins, and Care is month to month with 30 days' notice.</p></details>
       <details><summary>What if you're not around?</summary><p>You get a printed guide, your login list and a one-page plan to keep. Nothing locks you in.</p></details>
-      <details><summary>How much does it cost?</summary><p>It depends on what would help your business most, so we give you a written quote after your free 30-min chat. You'll know the full price, and any monthly software cost, before anything starts. Founding Shops get a special founding-member price on their setup and Care free for the first 3 months.</p></details>
-      <details><summary>Does it work with my till or shop system?</summary><p>Usually, yes. Tell us what you use in your free Tech Check and we'll check.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on what would help your business most, so we give you a written quote after your free Shop Tech Check. You'll know the full price, and any monthly software cost, before anything starts. Founding Shops get a special founding-member price on their setup and Care free for the first 3 months.</p></details>
+      <details><summary>Does it work with my till or shop system?</summary><p>Usually, yes. Tell us what you use in your free Shop Tech Check and we'll check.</p></details>
       <details><summary>Is my customers' information safe?</summary><p>We only use business-grade AI tools with data controls, and we ask for your written OK before connecting your inbox. Your customer list belongs to you, and we never share or sell it.</p></details>
       <details><summary>When are you available?</summary><p>Ring or email any time. We reply to every call and email by the next business day, and we'll find a time for training that suits you, including after your shop closes.</p></details>
       <details><summary>Do you come to my shop?</summary><p>Most of our work is done over Zoom, so we can help shops anywhere in Australia. We can share your screen so you never feel lost. If you'd rather meet in person, just ask and we'll arrange a visit. We're also planning free local workshops. Ask us to let you know when the first one is on.</p></details>
@@ -1521,7 +1541,9 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     </div>
   </div>
 </section>
-<section class="line" id="kind-words" aria-labelledby="h-words">
+<!-- Testimonial cards: hidden while Estelle is our only testimonial (her words are already in the story above).
+     When a second real client agrees to share their words, add their card below and remove "hidden". -->
+<section class="line" id="kind-words" aria-labelledby="h-words" hidden>
   <div class="wrap">
     <p class="kicker">In their words</p>
     <h2 class="h2" id="h-words">What owners say</h2>
@@ -1534,7 +1556,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       </figure>
       <div class="tcard invite">
         <div><h3>Your business could be next</h3><p>Our Founding Shops get a special founding-member price on their setup. In return, we ask for a short testimonial and a case study with real numbers, once you've seen the time you're getting back.</p></div>
-        <p class="el-links" style="margin-top:0"><a href="#zoom-chat">Book a free chat →</a></p>
+        <p class="el-links" style="margin-top:0"><a href="#zoom-chat">Book a free Shop Tech Check →</a></p>
       </div>
     </div>
   </div>
@@ -1557,7 +1579,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <source src="/video/meet-jake.mp4" type="video/mp4">
       Your browser can't play this video. <a href="/video/meet-jake.mp4">Download it here</a>.
     </video>
-    <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book your free 30-min Zoom chat</a></div>
+    <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a></div>
     <details><summary>Read what Jake says</summary><p>Hi, I'm Jake from Second Wind. I help small business owners get hours back every week using AI to do the jobs that eat your nights. Things like answering missed calls, chasing unpaid invoices and replying to the same customer questions over and over again. I set it up for you. You don't have to be good with computers and you stay in charge of everything. The first shop I did this for was a small fabric boutique. The owner is now saving 10 to 12 hours every single week. If you're running a business and you're flat out, book a 30-minute free Zoom call.</p></details>
   </div>
   <div class="wrap about-text">
@@ -1587,7 +1609,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <h1 class="h2" style="margin-top:14px">Ring us, or we'll ring you</h1>
     <p class="lede" style="margin-top:16px">Start with a free Shop Tech Check: a 30-min Zoom call with no obligation. We'll tell you honestly whether we can help. If we can't, we'll point you to someone who can, including free government programs.</p>
     <div class="tease-btns" style="margin-top:24px"><a class="btn btn-primary" href="tel:0417813548">Ring 0417 813 548</a><a class="btn btn-ghost" href="#callback">Book a call back</a><a class="btn btn-ghost" href="mailto:jake@secondwindintegration.com">jake@secondwindintegration.com</a></div>
-    <h3 class="h2" id="zoom-chat" style="font-size:clamp(24px,3vw,30px);margin-top:44px">Or pick a time for your free Tech Check</h3>
+    <h3 class="h2" id="zoom-chat" style="font-size:clamp(24px,3vw,30px);margin-top:44px">Or pick a time for your free Shop Tech Check</h3>
     <ol class="expect">
       <li><p><b style="color:var(--ink)">Pick a day and time below</b> that suits you. We'll meet you on Zoom, and you'll get the link by email.</p></li>
       <li><p><b style="color:var(--ink)">You tell us about your shop</b>, what you sell, and what you'd like more time for.</p></li>
@@ -1616,7 +1638,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <label>Your business<input name="business" autocomplete="organization" required></label>
       <label>Phone or email<input name="contact" autocomplete="tel" required></label>
       <label>What's your biggest admin headache? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering emails at night"></textarea></label>
-      <button class="btn btn-primary btn-lg" type="submit">Book my free Tech Check</button>
+      <button class="btn btn-primary btn-lg" type="submit">Book my free Shop Tech Check</button>
       <small>Free, with no obligation. We'll get back to you by the next business day. See the <a href="#privacy">privacy policy</a>.</small>
       <div class="thanks" hidden></div>
     </form>
@@ -1819,7 +1841,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 
     <h2>Quotes and what's included</h2>
     <ul>
-      <li>After your free chat we send a written quote. It lists exactly what we'll set up, what's included, the price, and any monthly software you'll pay for directly.</li>
+      <li>After your free Shop Tech Check we send a written quote. It lists exactly what we'll set up, what's included, the price, and any monthly software you'll pay for directly.</li>
       <li>A quote is open for 30 days.</li>
       <li>If you'd like something that isn't in the quote, we'll tell you the cost in writing and wait for your OK before we start on it.</li>
       <li>We aren't registered for GST, so no GST is added to our prices.</li>
@@ -1837,6 +1859,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <li><b>Before we start work:</b> cancel any time and we'll refund your deposit in full.</li>
       <li><b>After we've started:</b> you can still stop. We'll keep what's fair for the work done so far, show you what that covers, and refund the rest of your deposit. Anything we've already set up is yours to keep.</li>
       <li><b>Moving your start date:</b> just let us know. There's no fee to reschedule.</li>
+      <li><b>Our 2-week promise:</b> your first helper is set up within 2 weeks of your go-ahead (your deposit), once we have access to the accounts it needs. Bigger jobs, like a new website or online shop, have their own dates in your quote.</li>
       <li>Refunds go back to the account you paid from, within 14 days.</li>
       <li>Our 60-day promise still applies: if something we set up isn't saving you time within 60 days of handover, we'll keep working on it at no charge until it does.</li>
     </ul>
@@ -1942,8 +1965,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <h2>How we can help</h2>
     <p>We set up missed-call text back on your business number, write the message in your words, and test it with you until you're happy. It's one of the helpers in our Kickstart and Shop Assistant setups. See <a href="#services">what we do</a>, or read our guide to <a href="#invoice-reminders">invoice reminders</a>.</p>
     <div class="teaser">
-      <div><h3>Want this set up for you?</h3><p>Book a free 30-min Zoom chat. We'll look at your week together and tell you honestly what would help.</p></div>
-      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free chat</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+      <div><h3>Want this set up for you?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at your week together and tell you honestly what would help.</p></div>
+      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
     </div>
   </article>
 </section>
@@ -2000,8 +2023,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <h2>How we can help</h2>
     <p>We set up invoice reminders in your Xero or MYOB, write the wording in your voice, and show you how to keep an eye on them. See <a href="#services">what we do</a>, or read our guide to <a href="#missed-call-text-back">missed calls</a>.</p>
     <div class="teaser">
-      <div><h3>Want this set up for you?</h3><p>Book a free 30-min Zoom chat. We'll look at your week together and tell you honestly what would help.</p></div>
-      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free chat</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+      <div><h3>Want this set up for you?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at your week together and tell you honestly what would help.</p></div>
+      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
     </div>
   </article>
 </section>
@@ -2009,7 +2032,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 
 <div class="mbar" id="mbar" aria-label="Quick contact">
   <a class="btn btn-ghost" href="tel:0417813548">Ring Jake</a>
-  <a class="btn btn-primary" id="mbar-go" href="#tech-check">Free Tech Check</a>
+  <a class="btn btn-primary" id="mbar-go" href="#tech-check">Free Shop Tech Check</a>
 </div>
 
 <footer class="site">
@@ -2242,9 +2265,9 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     document.querySelectorAll('main.page[hidden] video').forEach(v => v.pause());
     document.body.classList.toggle('lp', page.id === 'start');
     const go = document.getElementById('mbar-go');
-    if (go) { const tc = page.id === 'home'; go.href = page.id === 'start' ? '#start-book' : tc ? '#tech-check' : '#zoom-chat'; go.textContent = page.id === 'start' ? 'Book free chat' : 'Free Tech Check'; }
+    if (go) { const tc = page.id === 'home'; go.href = page.id === 'start' ? '#start-book' : tc ? '#tech-check' : '#zoom-chat'; go.textContent = page.id === 'start' ? 'Book free chat' : 'Free Shop Tech Check'; }
     const navGo = document.querySelector('.nav-cta');
-    if (navGo) { const tc = page.id === 'home'; navGo.href = tc ? '#tech-check' : '#zoom-chat'; navGo.querySelector('.nav-cta-label').innerHTML = 'Book a free <br class="nav-cta-break">Tech Check'; }
+    if (navGo) { const tc = page.id === 'home'; navGo.href = tc ? '#tech-check' : '#zoom-chat'; navGo.querySelector('.nav-cta-label').innerHTML = '<span class="nav-cta-book">Book a free </span><span class="nav-cta-free">Free </span>Shop <br class="nav-cta-break">Tech Check'; }
     document.querySelectorAll('.nav-links a').forEach(a => { if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const T = {home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', guides:'Free guides | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
     if (T[page.id]) document.title = T[page.id];

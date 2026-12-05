@@ -990,6 +990,15 @@ summary { font-weight: 500; letter-spacing: -.015em; }
 .el-ring-line { margin-top: 20px; font-size: 17px; color: var(--ink-2); }
 .el-ring-line a { color: var(--ink); font-weight: 600; }
 mark.hl { background: none; color: var(--accent); padding: 0; }
+/* Pricing on request: numbered steps */
+.el-how { list-style: none; padding: 0; margin: 8px 0 40px; border-top: 1px solid var(--line); }
+.el-how li { display: flex; gap: 24px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+.el-step { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--bg-2); display: grid; place-items: center; font-weight: 600; color: var(--accent); }
+.el-how h3 { font-size: clamp(20px, 2vw, 24px); }
+.el-how p { color: var(--ink-2); margin-top: 6px; max-width: 64ch; }
+#pack .el-actions { margin-bottom: 24px; }
+#pack .promise { margin-top: 24px; }
+
 /* Newsletter: slim field and pill button, no stretched gap */
 .news { align-content: start; align-self: start; }
 .news .row { align-items: center; }
@@ -1038,7 +1047,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <div class="nav-links" id="nav-links">
       <a href="#home">Home</a>
       <a href="#services">What we do</a>
-      <a href="#prices">Prices</a>
+      <a href="#prices">Pricing</a>
       <a href="#projects">Past projects</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -1139,8 +1148,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <details><summary>Free Shop Tech Check</summary><p>A 30-min Zoom call where we look at your logins, software bills and where your time goes. You get a one-page report to keep, whether you go ahead or not.</p></details>
     </div>
     <div class="el-packs">
-      <p><b>Three packages:</b> Kickstart, Shop Assistant and Online Shop. From A$900 for Founding Shops, which get 40% off any package (5 places).</p>
-      <p class="el-links"><a href="#services">See everything we do →</a><a href="#prices">See prices and what's included →</a></p>
+      <p><b>Pricing on request:</b> after your free chat we send a written quote for just what you need. Founding Shops get 40% off their setup (5 places).</p>
+      <p class="el-links"><a href="#services">See everything we do →</a><a href="#prices">See how pricing works →</a></p>
     </div>
   </div>
 </section>
@@ -1210,7 +1219,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <p class="lede">Each of these jobs is about giving you hours back. Customer questions answered, enquiries sorted, posts written and paperwork done, all in your words, and nothing goes out until you've checked it.</p>
     </div>
     <div class="svc">
-      <article class="wide"><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 8h20M8 21h8M12 18v3"/></svg></span><h3>New websites and online shops</h3><p>We build you a clear, modern website and set up an online shop, so customers can find you and buy from you any time. The Online Shop package is A$4,900, with up to 30 products loaded, your Google Business Profile and a social posts helper. A Care plan keeps it all running, so you never have to touch the technical side.</p><p class="eg"><b>For example:</b> we rebuilt Julia's Fabric Boutique's website and started their online shop, so their sewing patterns are now posted straight to customers' doors. <a href="#projects">See the project</a>.</p></article>
+      <article class="wide"><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 8h20M8 21h8M12 18v3"/></svg></span><h3>New websites and online shops</h3><p>We build you a clear, modern website and set up an online shop, so customers can find you and buy from you any time. The Online Shop package comes with your products loaded, your Google Business Profile and a social posts helper. A Care plan keeps it all running, so you never have to touch the technical side.</p><p class="eg"><b>For example:</b> we rebuilt Julia's Fabric Boutique's website and started their online shop, so their sewing patterns are now posted straight to customers' doors. <a href="#projects">See the project</a>.</p></article>
       <article><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h3>Missed-call text back</h3><p>When you can't get to the phone, the caller gets a friendly text straight away, using wording you've approved, so they don't just ring the next shop. Their reply lands with you, ready to pick up when you're free.</p><p class="eg"><b>For example:</b> "Sorry we missed your call! We're with a customer. How can we help? You can reply here."</p></article>
       <article><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><h3>Website chat helper</h3><p>A chat box on your website that answers the everyday questions day and night: opening hours, stock, postage, returns. Anything tricky is passed to you to answer yourself.</p><p class="eg"><b>For example:</b> "Do you post to Tasmania?" gets an answer at 10 pm, instead of a customer who gives up.</p></article>
       <article><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Getting paid faster</h3><p>Polite, automatic reminders for unpaid invoices from Xero or MYOB, in your name and your tone. No more awkward chasing, and you can see at a glance who still owes you.</p><p class="eg"><b>For example:</b> a friendly nudge 3 days after the due date, and a firmer one after 14, only if you've approved the wording.</p></article>
@@ -1339,36 +1348,28 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 <section style="padding-top:clamp(44px,6vw,72px)" id="pack">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Packages and prices</p>
-      <h1 class="h2">Packages and prices</h1>
-      <p class="lede">You'll always know the full price before we start, agreed in writing, with no surprise bills.</p>
+      <p class="kicker">Pricing</p>
+      <h1 class="h2">How pricing works</h1>
+      <p class="lede">Every business is different, so we quote for yours. You'll know the full price before we start, agreed in writing, with no surprise bills.</p>
     </div>
-    <div class="price-step">
-      <span class="step-tag">Start here</span>
-      <div>
-        <h3>Shop Tech Check</h3>
-        <p class="muted">A 30-min Zoom call. We check who owns your logins, any lock-in contracts, what you pay for software each month and where your time goes. You get a one-page report with what to fix first and 3 time-savers, whether you hire us or not.</p>
-        <p style="margin-top:12px"><a class="btn btn-primary" href="#zoom-chat" style="font-size:16px;padding:12px 18px;min-height:48px">Book a free Shop Tech Check</a></p>
-      </div>
-      <p class="price" style="color:var(--accent);font-size:38px">Free</p>
-    </div>
-    <h3 class="tier-group">Packages</h3>
+    <ol class="el-how">
+      <li><span class="el-step">1</span><div><h3>Free 30-min chat</h3><p>We have a Shop Tech Check together over Zoom. We look at your logins, any lock-in contracts, what you pay for software and where your time goes. You keep the one-page report and 3 time-savers, whether you go ahead or not.</p></div></li>
+      <li><span class="el-step">2</span><div><h3>A written quote for your business</h3><p>After your chat we send a written quote for just the helpers that would save you the most time. No pressure, and no obligation.</p></div></li>
+      <li><span class="el-step">3</span><div><h3>A 50% deposit books your start</h3><p>The other 50% is due at handover, once everything is set up and you've been shown how it works.</p></div></li>
+      <li><span class="el-step">4</span><div><h3>Care, if you'd like it</h3><p>After your support period, a month-to-month Care plan keeps everything running and updated. Cancel with 30 days' notice.</p></div></li>
+    </ol>
+    <div class="el-actions"><a class="btn btn-primary btn-lg" href="#zoom-chat">Get a quote: book the free chat</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+
+    <h3 class="tier-group">What we can set up</h3>
     <div class="tiers">
-      <div class="tier"><h3>Kickstart</h3><p class="price">A$1,500 <small>one-time</small></p><p class="muted"><b>Founding Shop price: A$900</b></p><p class="muted">Best for trying AI on your biggest headache.</p><ul class="checks"><li><span class="tick">✓</span>One AI helper of your choice: email replies, social posts, a weekly sales report, missed-call text back, or invoice reminders</li><li><span class="tick">✓</span>Set up on your own accounts</li><li><span class="tick">✓</span>2 one-hour training sessions</li><li><span class="tick">✓</span>A printed how-to guide</li><li><span class="tick">✓</span>30 days of support</li></ul><a class="btn btn-ghost" href="#zoom-chat">Start with a free Tech Check</a><p class="muted" style="font-size:16px">You approve everything. Everything in your name.</p><p class="muted" style="font-size:16px">Example first year (Founding Kickstart): A$900 setup + Care free for 3 months, then Care A$250/mo if you stay on. Software is usually about A$30–A$150/mo on top.</p></div>
-      <div class="tier feat"><span class="badge">Most popular</span><h3>Shop Assistant</h3><p class="price">A$2,900 <small>one-time</small></p><p class="muted"><b>Founding Shop price: A$1,740</b></p><p class="muted">Best for owners doing admin at night.</p><ul class="checks"><li><span class="tick">✓</span>Website chat helper: answers common questions on your website day and night</li><li><span class="tick">✓</span>Missed-call text back, so callers aren't lost while you're busy</li><li><span class="tick">✓</span>3 helpers: email replies, social posts with a monthly content plan, and paperwork or reports</li><li><span class="tick">✓</span>Answer bank: saved replies to your top 10 customer questions on Facebook, Instagram, WhatsApp and email, ready for your OK</li><li><span class="tick">✓</span>Review helper: review requests for happy customers, and replies to your reviews drafted for your OK</li><li><span class="tick">✓</span>Set up on your own accounts</li><li><span class="tick">✓</span>3 training sessions</li><li><span class="tick">✓</span>A printed how-to guide</li><li><span class="tick">✓</span>60 days of support</li></ul><a class="btn btn-primary" href="#zoom-chat">Start with a free Tech Check</a><p class="muted" style="font-size:16px">You approve everything. Everything in your name.</p><p class="muted" style="font-size:16px">Example first year (Founding Shop Assistant): A$1,740 setup + Care free for 3 months, then Care A$250/mo (or Care Plus A$450/mo) + your usual software (often about A$30–A$150/mo). Exact numbers go in your fixed quote.</p></div>
-      <div class="tier"><h3>Online Shop</h3><p class="price">A$4,900 <small>one-time</small></p><p class="muted"><b>Founding Shop price: A$2,940</b></p><p class="muted">Best for shops that aren't selling online yet.</p><ul class="checks"><li><span class="tick">✓</span>A new website and online shop, with up to 30 products loaded</li><li><span class="tick">✓</span>Your Google Business Profile set up</li><li><span class="tick">✓</span>The social posts helper, plus a website chat helper for your new site</li><li><span class="tick">✓</span>2 training sessions</li><li><span class="tick">✓</span>60 days of support</li></ul><a class="btn btn-ghost" href="#zoom-chat">Start with a free Tech Check</a><p class="muted" style="font-size:16px">You approve everything. Everything in your name.</p><p class="muted" style="font-size:16px">Example first year (Founding Online Shop): A$2,940 setup + Care free for 3 months, then Care A$250/mo (or Care Plus A$450/mo) + software you pay in your own name. We’ll lock the numbers in writing.</p></div>
+      <div class="tier"><h3>Kickstart</h3><p class="muted">Best for trying AI on your biggest headache.</p><ul class="checks"><li><span class="tick">✓</span>One helper of your choice: email replies, social posts, a weekly sales report, missed-call text back, or invoice reminders</li><li><span class="tick">✓</span>Set up on your own accounts</li><li><span class="tick">✓</span>Training and a printed how-to guide</li><li><span class="tick">✓</span>30 days of support</li></ul></div>
+      <div class="tier feat"><span class="badge">Most popular</span><h3>Shop Assistant</h3><p class="muted">Best for owners doing admin at night.</p><ul class="checks"><li><span class="tick">✓</span>Website chat helper and missed-call text back</li><li><span class="tick">✓</span>Helpers for email replies, social posts and paperwork</li><li><span class="tick">✓</span>Saved replies to your top customer questions, ready for your OK</li><li><span class="tick">✓</span>Review requests and review replies drafted for you</li><li><span class="tick">✓</span>Training, a printed guide and 60 days of support</li></ul></div>
+      <div class="tier"><h3>Online Shop</h3><p class="muted">Best for shops that aren't selling online yet.</p><ul class="checks"><li><span class="tick">✓</span>A new website and online shop, with your products loaded</li><li><span class="tick">✓</span>Your Google Business Profile set up</li><li><span class="tick">✓</span>A social posts helper and a website chat helper</li><li><span class="tick">✓</span>Training and 60 days of support</li></ul></div>
     </div>
-    <h3 class="tier-group">Care plans, after your support period</h3>
-    <p class="muted" style="margin:-8px 0 20px">Support is included for 30–60 days. After that, Care keeps everything running. Paid monthly. Cancel with 30 days' notice.</p>
-    <div class="tiers care">
-      <div class="tier"><h3>Care</h3><p class="price">A$250 <small>a month</small></p><p>Always-on keep-alive: your site and helpers are watched and kept running, with a clear reply-time promise. Plus seasonal campaign kits (Christmas, Mother's Day, stocktake sale), with posts and emails drafted for your OK. It covers set tasks, not unlimited hours.</p></div>
-      <div class="tier"><h3>Care Plus</h3><p class="price">A$450 <small>a month</small></p><p>Everything in Care, plus one counted monthly deliverable (1 small helper or 8 draft posts), a one-page "what's working" check each month, faster reply, and a quarterly review. Anything beyond that gets a fixed quote, so there are no open-ended hours.</p></div>
-    </div>
-    <div class="founding" id="founding"><div class="founding-copy"><p><b class="lead">Founding Shop (5 spots): 40% off + Care free for 3 months.</b> Kickstart A$900 · Shop Assistant A$1,740 · Online Shop A$2,940. In return: a short video testimonial and a case study with real numbers.</p><span class="spots">5 Founding spots left</span></div><a class="btn btn-primary" href="#zoom-chat">Book a free Shop Tech Check</a></div>
-    <p class="fine"><b>Extras:</b> an extra helper is A$650, an extra hour of training is A$120, and a simple website on its own (about 5 pages) is A$1,500. Without a Care plan, help after your support period is A$120 an hour.</p>
-    <p class="fine"><b>Local Visibility Pack:</b> Core A$650 or Full A$990. We tidy up your Google Business Profile, set up a review kit, and give you a playbook for bad or fake reviews, with calm replies drafted for your OK and steps for reporting fake ones to Google. The Founding 40% off doesn't apply to the Pack.</p>
-    <p class="fine"><b>Running costs:</b> most shops pay around A$30 to A$150 a month for their own software, such as an AI subscription and a website or shop plan. You pay these directly, in your own name, and we'll tell you the exact amount in your quote.</p>
-    <p class="fine"><b>Paying:</b> a 50% deposit books your start date, and the other 50% is due at handover. All prices are in Australian dollars. They don't include GST, because we're not registered for GST.</p>
+    <p class="fine">We can also tidy up your Google Business Profile and reviews (our Local Visibility Pack), or build a simple website on its own. Just ask in your free chat.</p>
+    <p class="fine"><b>Your own software:</b> most helpers run on software you pay for directly, in your own name, such as an AI subscription or a website plan. Your quote tells you the exact monthly amount, so nothing is hidden.</p>
+
+    <div class="founding" id="founding"><div class="founding-copy"><p><b class="lead">Founding Shop offer (5 places): 40% off your setup, plus Care free for 3 months.</b> In return: a short video testimonial and a case study with real numbers.</p><span class="spots">5 Founding places left</span></div><a class="btn btn-primary" href="#zoom-chat">Book the free chat</a></div>
     <div class="promise"><span class="tick" style="width:36px;height:36px;font-size:20px">✓</span><div><b>Our promise</b><p class="muted">If something we set up isn't saving you time within 60 days, we'll keep working on it at no charge until it does. This is on top of your rights under Australian Consumer Law.</p></div></div>
     <div style="margin-top:44px">
       <h3 style="font-size:24px;margin-bottom:6px">What you get at handover</h3>
@@ -1417,7 +1418,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <details><summary>Who owns the accounts?</summary><p>You do. Everything is set up in your name, with your logins.</p></details>
       <details><summary>Am I locked in?</summary><p>No. Everything is set up in your name, with your logins, and Care is month to month with 30 days' notice.</p></details>
       <details><summary>What if you're not around?</summary><p>You get a printed guide, your login list and a one-page plan to keep. Nothing locks you in.</p></details>
-      <details><summary>What will it cost me each month?</summary><p>Usually about A$30 to A$150 for your own software, plus a Care plan if you want one. Care is A$250 a month. Care Plus is A$450 a month. The exact amount is in your quote. Founding Shops include Care for the first 3 months.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on what would help your business most, so we give you a written quote after your free 30-min chat. You'll know the full price, and any monthly software cost, before anything starts. Founding Shops get 40% off their setup and Care free for the first 3 months.</p></details>
       <details><summary>Does it work with my till or shop system?</summary><p>Usually, yes. Tell us what you use in your free Tech Check and we'll check.</p></details>
       <details><summary>Is my customers' information safe?</summary><p>We only use business-grade AI tools with data controls, and we ask for your written OK before connecting your inbox. Your customer list belongs to you, and we never share or sell it.</p></details>
       <details><summary>When are you available?</summary><p>Ring or email any time. We reply to every call and email by the next business day, and we'll find a time for training that suits you, including after your shop closes.</p></details>
@@ -1461,7 +1462,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 <section class="line">
   <div class="wrap">
     <div class="teaser">
-      <div><h3>Your shop could be next</h3><p><b>Founding Shop (5 spots): 40% off.</b> Most start with Shop Assistant at A$1,740, plus Care free for 3 months. In return: a short video testimonial and a case study with real numbers.</p></div>
+      <div><h3>Your shop could be next</h3><p><b>Founding Shop (5 places): 40% off your setup, plus Care free for 3 months.</b> In return: a short video testimonial and a case study with real numbers.</p></div>
       <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="#founding">See the offer</a></div>
     </div>
   </div>
@@ -1654,7 +1655,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <div class="tier feat"><span class="badge">Most popular</span><h3>Shop Assistant</h3><p class="muted">A website chat helper and missed-call text back, plus customer replies, posts and paperwork drafted for you.</p></div>
       <div class="tier"><h3>Online Shop</h3><p class="muted">A new website and online shop with your products loaded and a chat helper, plus posts to tell people about it.</p></div>
     </div>
-    <div class="from-price"><p><b>From A$900 for Founding Shops.</b> Founding Shops get 40% off any package, plus Care free for 3 months.</p><a href="#pack">See full prices and what's included →</a></div>
+    <div class="from-price"><p><b>Pricing on request.</b> After your free chat we send a written quote for your business. Founding Shops get 40% off their setup, plus Care free for 3 months.</p><a href="#pack">See how pricing works →</a></div>
   </div>
 </section>
 
@@ -1677,7 +1678,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <p class="lede" style="margin-top:12px">We work with shops all over Australia over Zoom. I started Second Wind because I kept seeing good shop owners buried in admin and sold tech they didn't need. We do the techy bits, you stay in charge, and we never lock you in. Ring me on <a href="tel:0417813548">0417 813 548</a>.</p>
     </div>
   </div>
-  <div class="wrap"><div class="founding"><div class="founding-copy"><p><b class="lead">Founding Shop offer (5 places): 40% off any package.</b> Packages start from A$900 for Founding Shops, plus Care free for 3 months. In return: a short video testimonial and a case study with real numbers.</p><span class="spots">5 Founding places left</span></div><a class="btn btn-primary start-cta" href="#start-book">Book your free chat</a></div></div>
+  <div class="wrap"><div class="founding"><div class="founding-copy"><p><b class="lead">Founding Shop offer (5 places): 40% off any package.</b> You get a written quote after your free chat, plus Care free for 3 months. In return: a short video testimonial and a case study with real numbers.</p><span class="spots">5 Founding places left</span></div><a class="btn btn-primary start-cta" href="#start-book">Book your free chat</a></div></div>
 </section>
 </main>
 
@@ -1737,7 +1738,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
         <p style="margin-top:14px;max-width:36ch">We help independent Aussie shop owners get hours back every week, with helpers that answer customers and handle the admin. Everything in your name. Nothing goes out without your OK.</p><p style="margin-top:8px;max-width:36ch;font-size:15px">Helpers use AI to draft; you stay in control. We reply to every call and email by the next business day.</p><p style="margin-top:16px"><a class="btn btn-primary" href="#zoom-chat">Book a free Shop Tech Check</a></p><p class="cta-note">A 30-min Zoom call. You leave with a one-page report and 3 time-savers, whether you hire us or not.</p>
         <ul style="margin-top:14px"><li><a href="tel:0417813548">0417 813 548</a></li><li><a href="mailto:jake@secondwindintegration.com">jake@secondwindintegration.com</a></li></ul>
       </div>
-      <div><h4>Pages</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">What we do</a></li><li><a href="#prices">Prices</a></li><li><a href="#projects">Past projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy policy</a></li></ul></div>
+      <div><h4>Pages</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">What we do</a></li><li><a href="#prices">Pricing</a></li><li><a href="#projects">Past projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#privacy">Privacy policy</a></li></ul></div>
       <form class="news" id="news" name="newsletter" method="POST" data-netlify="true">
         <input type="hidden" name="form-name" value="newsletter">
         <h4>One practical tip a month</h4>
@@ -1963,7 +1964,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     const navGo = document.querySelector('.nav-cta');
     if (navGo) { const tc = page.id === 'home'; navGo.href = tc ? '#tech-check' : '#zoom-chat'; navGo.querySelector('.nav-cta-label').innerHTML = 'Book a free <br class="nav-cta-break">Tech Check'; }
     document.querySelectorAll('.nav-links a').forEach(a => { if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const T = {home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'Packages and prices | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
+    const T = {home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
     if (T[page.id]) document.title = T[page.id];
     if (live) {
       if (location.pathname === '/' && h && page.id !== 'home') history.replaceState(null, '', pathOf(page) + (target && target !== page ? '#' + target.id : ''));

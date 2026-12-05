@@ -8,8 +8,8 @@ SITE = 'https://secondwindintegration.com'
 PAGES = {
     'services': ('What we do | Second Wind Integration',
                  'What we set up for shop owners: a website chat helper, missed-call text back, invoice reminders, social posts and email replies, all on your own accounts and approved by you.'),
-    'prices': ('Packages and prices | Second Wind Integration',
-               'Packages and prices: a free Shop Tech Check, then Kickstart, Shop Assistant and Online Shop, plus month-to-month Care plans. Founding Shop places available.'),
+    'prices': ('How pricing works | Second Wind Integration',
+               'How our pricing works: a free 30-min chat and Shop Tech Check, then a written quote for your business. 50% deposit, no lock-in, Care plans month to month. Founding Shop places available.'),
     'projects': ('Past projects | Second Wind Integration',
                  "What we set up for Julia's Fabric Boutique: a new website and online shop, and weekly Facebook posts the owner checks and approves in a few minutes."),
     'about': ('About Jake | Second Wind Integration',

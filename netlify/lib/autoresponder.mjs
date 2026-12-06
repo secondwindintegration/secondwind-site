@@ -88,7 +88,7 @@ export function buildMessage(data) {
   const ring = phone
     ? `Thanks for getting in touch. I'll give you a ring on ${phone} within one business day. If another time suits you better, just reply to this email and let me know.`
     : "Thanks for getting in touch. I'll give you a ring within one business day. If another time suits you better, just reply to this email and let me know.";
-  const check = "When we talk, we'll book your free Shop Tech Check: a relaxed 30-minute Zoom chat about where your week goes. You'll come away with a one-page report and three time-savers, whether you work with us or not.";
+  const check = "When I ring, we can just have a chat about your business and see where we could save you some time. No pressure.";
   const text = [
     hello,
     '',

@@ -73,7 +73,7 @@ describe('buildMessage', () => {
     assert.match(text, /^Hi Sarah,/);
     assert.match(text, /I'll give you a ring on 0412 345 678 within one business day/);
     assert.match(text, /just reply to this email/);
-    assert.match(text, /free Shop Tech Check/);
+    assert.match(text, /just have a chat about your business/);
     assert.match(text, /Jake McGrath\nSecond Wind Integration/);
     assert.ok(text.includes(BOOKING_URL));
     assert.ok(text.includes(PHONE_DISPLAY));

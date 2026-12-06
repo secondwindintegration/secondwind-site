@@ -1304,7 +1304,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <p class="cta-note" style="margin-top:0">We'll be in touch by the next business day to find a time that suits you.</p>
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Your business<input name="business" autocomplete="organization" required></label>
-      <label>Phone or email<input name="contact" autocomplete="tel" required></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" required></label>
+      <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
       <label>What would you most like off your plate? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering the same customer questions"></textarea></label>
       <button class="btn btn-primary btn-lg" type="submit">Book my free check</button>
       <p class="next-title">What happens next</p>
@@ -1731,7 +1732,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <p class="cta-note" style="margin-top:0">A 30-min Zoom call. You leave with a one-page report and 3 time-savers, whether you hire us or not.</p>
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Your business<input name="business" autocomplete="organization" required></label>
-      <label>Phone or email<input name="contact" autocomplete="tel" required></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" required></label>
+      <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
       <label>What's your biggest admin headache? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering emails at night"></textarea></label>
       <button class="btn btn-primary btn-lg" type="submit">Book my free check</button>
       <small>Free, with no obligation. We'll get back to you by the next business day. See the <a href="#privacy">privacy policy</a>.</small>
@@ -1777,9 +1779,10 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <input type="hidden" name="source" value="start">
       <p hidden><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></p>
       <p style="font-weight:700;font-size:22px;margin:0">Rather we ring you?</p>
-      <p style="margin:0;font-size:17px">Leave your name and number and Jake will ring you by the next business day to find a time that suits.</p>
+      <p style="margin:0;font-size:17px">Leave your details and Jake will ring you by the next business day to find a time that suits.</p>
       <label>Your name<input name="name" autocomplete="name" required></label>
-      <label>Phone or email<input name="contact" autocomplete="tel" placeholder="0412 345 678" required></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" required></label>
+      <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
       <label>What takes up most of your week? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="busywork" rows="2" placeholder="Answering the same questions, updating stock, paperwork..."></textarea></label>
       <button class="btn btn-primary btn-lg" type="submit">Ring me back</button>
       <p class="next-title">What happens next</p>
@@ -2524,7 +2527,6 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
           : 'New free Shop Tech Check request from ' + who + (d.business ? ' (' + d.business + ')' : '');
       const body = Object.assign({ access_key: 'c5f2010f-6da6-4918-a380-3bc011cc24c7', from_name: 'Second Wind website', subject: (previewHost ? '[PREVIEW TEST] ' : '') + subject, page: form.dataset.src || '' }, d);
       if (d.email) body.replyto = d.email;
-      else if (d.contact && d.contact.includes('@')) body.replyto = d.contact;
       const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       const sent = r.ok && j.success !== false;
@@ -2551,25 +2553,18 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     e.preventDefault();
     const t = f.querySelector('.thanks');
     t.hidden = false;
-    if (f.id === 'start-form') {
-      const name = f.elements.name.value.trim(), contact = f.elements.contact.value.trim();
-      if (!name || !contact) { t.textContent = 'Please add your name and a phone number or email so we can get back to you.'; return; }
-      const isEmail = contact.includes('@');
-      if (isEmail ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) : !isAuPhone(contact)) { t.textContent = isEmail ? 'Please check the email address so we can write back.' : 'Please check the phone number, like 0412 345 678.'; return; }
-      f.elements.name.value = name; f.elements.contact.value = contact;
-      t.textContent = 'Sending…';
-      const r = await submit(f);
-      t.textContent = r === 'fail' ? failMsg : `Thanks, ${name.split(' ')[0]}! Jake will be in touch on ${contact} by the next business day.` + (r === 'preview' ? ' (This is a preview, so nothing has been sent yet.)' : '');
-      if (r !== 'fail') t.insertAdjacentHTML('beforeend', '<p class="cal-now">Want to pick a time now? <a href="#start-book">Choose a time in the calendar below</a>.</p>');
-      if (r === 'ok') { track('Lead'); f.querySelectorAll('input, textarea').forEach(i => i.value = ''); }
-      return;
-    }
-    const name = f.elements.name.value.trim(), biz = f.elements.business.value.trim(), contact = f.elements.contact.value.trim();
-    if (!name || !biz || !contact) { t.textContent = 'Please add your name, your business, and a phone number or email so we can get back to you.'; return; }
+    const el = f.elements, biz = el.business;
+    const name = el.name.value.trim(), phone = el.phone.value.trim(), email = el.email.value.trim(), business = biz ? biz.value.trim() : '';
+    if (!name || !phone || !email || (biz && !business)) { t.textContent = 'Please add your name' + (biz ? ', your business' : '') + ', your phone number and your email so Jake can get back to you.'; return; }
+    if (!isAuPhone(phone)) { t.textContent = 'Please check the phone number, like 0412 345 678.'; el.phone.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { t.textContent = 'Please check the email address, like name@yourshop.com.au.'; el.email.focus(); return; }
+    el.name.value = name; el.phone.value = phone; el.email.value = email; if (biz) biz.value = business;
     t.textContent = 'Sending…';
     const r = await submit(f);
-    t.textContent = r === 'fail' ? failMsg : (f.dataset.src === 'techcheck' ? `Thanks, ${name.split(' ')[0]}! We'll be in touch on ${contact} by the next business day to book your Shop Tech Check.` : `Thanks, ${name.split(' ')[0]}! We'll be in touch on ${contact} by the next business day.`) + (r === 'preview' ? ' (This is a preview, so nothing has been sent yet.)' : '');
-    if (r === 'ok') { track('Lead'); f.querySelectorAll('input, textarea').forEach(i => i.value = ''); }
+    const first = name.split(' ')[0];
+    t.textContent = r === 'fail' ? failMsg : `Thanks, ${first}! Jake will ring you on ${phone} by the next business day` + (f.dataset.src === 'techcheck' ? ' to book your Shop Tech Check.' : '.') + ' We\'ve also sent a short email to ' + email + '.' + (r === 'preview' ? ' (This is a preview, so nothing has been sent yet.)' : '');
+    if (r !== 'fail' && f.id === 'start-form') t.insertAdjacentHTML('beforeend', '<p class="cal-now">Want to pick a time now? <a href="#start-book">Choose a time in the calendar below</a>.</p>');
+    if (r === 'ok') { track('Lead'); f.querySelectorAll('input:not([type=hidden]), textarea').forEach(i => i.value = ''); }
   }));
   $('news').addEventListener('submit', async e => {
     e.preventDefault();

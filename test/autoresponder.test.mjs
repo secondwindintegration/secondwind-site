@@ -7,6 +7,7 @@ import {
   buildMessage,
   decide,
   normalizeEmail,
+  phoneFrom,
   sendAutoreply,
 } from '../netlify/lib/autoresponder.mjs';
 
@@ -66,32 +67,40 @@ describe('decide', () => {
 });
 
 describe('buildMessage', () => {
-  it('thanks them by their first name and includes the calendar and phone', () => {
-    const { subject, text, html } = buildMessage({ name: 'Sarah Nguyen' });
-    assert.equal(subject, "We've got your enquiry");
+  it('is from Jake, thanks them by first name, and says he will ring their number', () => {
+    const { subject, text, html } = buildMessage({ name: 'Sarah Nguyen', phone: '0412 345 678' });
+    assert.equal(subject, "Thanks Sarah, I'll give you a ring");
     assert.match(text, /^Hi Sarah,/);
-    assert.match(text, /within one business day/);
-    assert.match(text, /Ring us|ring us/);
+    assert.match(text, /I'll give you a ring on 0412 345 678 within one business day/);
+    assert.match(text, /just reply to this email/);
+    assert.match(text, /free Shop Tech Check/);
+    assert.match(text, /Jake McGrath\nSecond Wind Integration/);
     assert.ok(text.includes(BOOKING_URL));
     assert.ok(text.includes(PHONE_DISPLAY));
-    assert.ok(text.includes(OWNER_EMAIL));
     assert.ok(html.includes('Hi Sarah,'));
+    assert.ok(html.includes('0412 345 678'));
     assert.ok(html.includes(`href="${BOOKING_URL}"`));
     assert.ok(html.includes('tel:0417813548'));
     assert.equal(text.includes('A$'), false);
     assert.equal(html.includes('A$'), false);
   });
 
-  it('does not invent a name, and escapes HTML in one', () => {
-    const unnamed = buildMessage({});
-    assert.match(unnamed.text, /^Hi,/);
-    assert.equal(unnamed.html.includes('Hi ,'), false);
+  it('still reads well without a name or phone number', () => {
+    const plain = buildMessage({});
+    assert.match(plain.text, /^Hi there,/);
+    assert.equal(plain.subject, "Thanks for getting in touch, I'll give you a ring");
+    assert.match(plain.text, /I'll give you a ring within one business day/);
+    assert.equal(plain.html.includes('Hi ,'), false);
+  });
 
-    const messy = buildMessage({ name: '<b>Ann</b>\nSmith' });
+  it('cleans up a messy name or phone number', () => {
+    const messy = buildMessage({ name: '<b>Ann</b>\nSmith', phone: '0412<script>345678' });
     assert.match(messy.text, /^Hi Ann,/);
     assert.equal(messy.html.includes('<b>Ann</b>'), false);
+    assert.equal(messy.html.includes('<script>'), false);
     assert.ok(messy.html.includes('Hi Ann,'));
     assert.equal(messy.text.includes('\nSmith'), false);
+    assert.equal(phoneFrom({ phone: 'call me' }), '');
   });
 });
 
@@ -131,10 +140,10 @@ describe('sendAutoreply', () => {
     assert.equal(captured.url, 'https://api.resend.com/emails');
     assert.equal(captured.init.headers.Authorization, 'Bearer re_test_key');
     const body = JSON.parse(captured.init.body);
-    assert.equal(body.from, 'Second Wind Integration <jake@secondwindintegration.com>');
+    assert.equal(body.from, 'Jake McGrath <jake@secondwindintegration.com>');
     assert.equal(body.reply_to, 'jake@secondwindintegration.com');
     assert.deepEqual(body.to, ['sarah@shop.com.au']);
-    assert.equal(body.subject, "We've got your enquiry");
+    assert.equal(body.subject, "Thanks Sarah, I'll give you a ring");
     assert.match(body.text, /Hi Sarah,/);
     assert.match(body.html, /Hi Sarah,/);
     assert.equal(body.text.includes('re_test_key'), false);

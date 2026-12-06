@@ -3,7 +3,7 @@
 //
 // Env (set in Netlify, never in this file):
 //   RESEND_API_KEY     required to send. If it is missing, we log and stop.
-//   AUTOREPLY_FROM     optional. Default: Second Wind Integration <jake@secondwindintegration.com>
+//   AUTOREPLY_FROM     optional. Default: Jake McGrath <jake@secondwindintegration.com>
 //   AUTOREPLY_REPLY_TO optional. Default: jake@secondwindintegration.com
 
 import { createHash } from 'node:crypto';
@@ -12,7 +12,7 @@ export const BOOKING_URL = 'https://calendly.com/jake-secondwindintegration/30mi
 export const PHONE_DISPLAY = '0417 813 548';
 export const PHONE_TEL = '0417813548';
 export const OWNER_EMAIL = 'jake@secondwindintegration.com';
-export const DEFAULT_FROM = `Second Wind Integration <${OWNER_EMAIL}>`;
+export const DEFAULT_FROM = `Jake McGrath <${OWNER_EMAIL}>`;
 
 export const ENQUIRY_SOURCES = new Set(['techcheck', 'contact', 'start']);
 export const ENQUIRY_FORMS = new Set(['techcheck-enquiry', 'contact-enquiry', 'start-enquiry']);
@@ -73,39 +73,54 @@ export function recipientFrom(data) {
   return normalizeEmail(data.email) || normalizeEmail(data.contact);
 }
 
+// The number they gave us, tidied for display. Only digits, spaces, + ( ) - survive.
+export function phoneFrom(data) {
+  if (!data || typeof data !== 'object' || typeof data.phone !== 'string') return '';
+  const cleaned = data.phone.replace(/[^0-9+()\s-]/g, '').replace(/\s+/g, ' ').trim();
+  return /\d{6,}/.test(cleaned.replace(/\D/g, '')) ? cleaned.slice(0, 24) : '';
+}
+
 export function buildMessage(data) {
   const name = firstName(data && data.name);
-  const hello = name ? `Hi ${name},` : 'Hi,';
+  const phone = phoneFrom(data);
+  const hello = name ? `Hi ${name},` : 'Hi there,';
+  const subject = name ? `Thanks ${name}, I'll give you a ring` : "Thanks for getting in touch, I'll give you a ring";
+  const ring = phone
+    ? `Thanks for getting in touch. I'll give you a ring on ${phone} within one business day. If another time suits you better, just reply to this email and let me know.`
+    : "Thanks for getting in touch. I'll give you a ring within one business day. If another time suits you better, just reply to this email and let me know.";
+  const check = "When we talk, we'll book your free Shop Tech Check: a relaxed 30-minute Zoom chat about where your week goes. You'll come away with a one-page report and three time-savers, whether you work with us or not.";
   const text = [
     hello,
     '',
-    "Thanks for writing to us. We've got your enquiry, and we'll be in touch within one business day.",
+    ring,
     '',
-    "If you'd like to pick a time, our booking calendar is here:",
+    check,
+    '',
+    'Rather pick a time yourself? Choose one that suits here:',
     BOOKING_URL,
     '',
-    `Or ring us on ${PHONE_DISPLAY}.`,
-    '',
+    'Talk soon,',
+    'Jake McGrath',
     'Second Wind Integration',
-    OWNER_EMAIL,
+    PHONE_DISPLAY,
     '',
   ].join('\n');
 
-  const helloHtml = name ? `Hi ${escapeHtml(name)},` : 'Hi,';
+  const p = 'margin:0 0 16px;';
   const html = `<!DOCTYPE html>
 <html lang="en-AU">
 <body style="margin:0;padding:0;background:#ffffff;color:#1b1d22;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:18px;line-height:1.5;">
   <div style="max-width:560px;padding:24px;">
-    <p style="margin:0 0 16px;">${helloHtml}</p>
-    <p style="margin:0 0 16px;">Thanks for writing to us. We've got your enquiry, and we'll be in touch within one business day.</p>
-    <p style="margin:0 0 16px;">If you'd like to pick a time, our booking calendar is here:<br><a href="${BOOKING_URL}" style="color:#0e6b5c;">${BOOKING_URL}</a></p>
-    <p style="margin:0 0 16px;">Or ring us on <a href="tel:${PHONE_TEL}" style="color:#0e6b5c;">${PHONE_DISPLAY}</a>.</p>
-    <p style="margin:24px 0 0;">Second Wind Integration<br><a href="mailto:${OWNER_EMAIL}" style="color:#0e6b5c;">${OWNER_EMAIL}</a></p>
+    <p style="${p}">${escapeHtml(hello)}</p>
+    <p style="${p}">${escapeHtml(ring)}</p>
+    <p style="${p}">${escapeHtml(check)}</p>
+    <p style="${p}">Rather pick a time yourself? <a href="${BOOKING_URL}" style="color:#0e6b5c;">Choose one that suits here</a>.</p>
+    <p style="margin:24px 0 0;">Talk soon,<br>Jake McGrath<br>Second Wind Integration<br><a href="tel:${PHONE_TEL}" style="color:#0e6b5c;">${PHONE_DISPLAY}</a></p>
   </div>
 </body>
 </html>`;
 
-  return { subject: "We've got your enquiry", text, html };
+  return { subject, text, html };
 }
 
 function envLine(value, fallback) {
@@ -143,6 +158,7 @@ export async function sendAutoreply({ data, env, fetchImpl }) {
         source: String(data.source || ''),
         form: String(data['form-name'] || data.form_name || ''),
         name: String(data.name || ''),
+        phone: String(data.phone || ''),
         note: String(data.headache || data.busywork || ''),
       }))
       .digest('hex');

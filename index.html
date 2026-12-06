@@ -1015,6 +1015,10 @@ input[type=range] { background: linear-gradient(var(--accent), var(--accent)) 0/
 .proj-grid h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
 .proj-grid p { margin-top: 6px; color: var(--ink-2); font-size: 18px; }
 .case-care { display: grid; gap: 28px; }
+.about-tri { display: grid; gap: 28px; margin-top: clamp(48px,6vw,80px); align-items: center; }
+.about-tri img { width: 100%; max-width: 360px; height: auto; border-radius: 24px; display: block; }
+.about-tri p + p { margin-top: 16px; }
+@media (min-width: 900px) { .about-tri { grid-template-columns: 360px 1fr; gap: 64px; } }
 @media (min-width: 900px) { .case-care { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
 .care-list { list-style: none; margin: 0; padding: 0; }
 .care-list li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--line); font-size: 18px; }
@@ -1651,7 +1655,15 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <h1 class="h2" style="margin-top:14px">Hi, I'm Jake. I'll always pick up the phone.</h1>
     <p class="lede" style="margin-top:18px"><b style="color:var(--ink)">You'll work with Second Wind — a real company, not a call centre. Non-tech owners are very welcome.</b></p>
     <p class="lede" style="margin-top:18px">I started Second Wind because I watched good, established shops lose customers to big online stores. They didn't lose them because their products were worse. They just didn't have time for marketing.</p>
-    <p class="lede">I'm also an endurance athlete. A "second wind" is the moment the hard part gets easier, and that's what I want for your week.</p>
+  </div>
+  <div class="wrap about-tri">
+    <img src="/img/jake-triathlon.jpg" width="560" height="700" loading="lazy" decoding="async" alt="Jake McGrath running along a beach boardwalk during a triathlon">
+    <div>
+      <p class="kicker">Away from the desk</p>
+      <h2 class="h2" style="margin-top:14px">Why it's called Second Wind</h2>
+      <p class="lede" style="margin-top:18px">I'm an endurance athlete, and triathlons have taught me most of what I know about hard work. You turn up when you don't feel like it, you take it one step at a time, and you finish what you start.</p>
+      <p class="lede">A "second wind" is the moment in a long race when the hard part suddenly gets easier. That's what I want for your week.</p>
+    </div>
   </div>
 </section>
 

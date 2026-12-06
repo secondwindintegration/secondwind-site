@@ -311,7 +311,7 @@ blockquote footer { margin-top: 10px; font: 400 17px var(--f-body); color: var(-
 .about p + p { margin-top: 16px; }
 .about .lede { max-width: 60ch; }
 .about-video { max-width: 960px; margin: 0 auto; text-align: center; }
-.about-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #12305a; box-shadow: 0 18px 40px rgba(16, 32, 58, .14); }
+.about-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-lg); background: var(--panel); box-shadow: var(--shadow-2); }
 .about-video .tease-btns { justify-content: center; margin-top: 22px; }
 .about-video details { max-width: 640px; margin: 22px auto 0; text-align: left; }
 .about-video details p { color: var(--ink-2); }
@@ -1607,9 +1607,9 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 <section style="padding-top:clamp(44px,6vw,72px)">
   <div class="wrap about-video">
     <h2 class="h2" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:20px">A message from the owner</h2>
-    <video controls playsinline preload="metadata" poster="/img/meet-jake-poster.jpg" width="1920" height="1080" aria-label="Video: Jake McGrath explains what Second Wind does, with captions">
-      <source src="/video/meet-jake.mp4" type="video/mp4">
-      Your browser can't play this video. <a href="/video/meet-jake.mp4">Download it here</a>.
+    <video controls playsinline preload="metadata" poster="/img/meet-jake-poster-v3.png" width="1920" height="1080" aria-label="Video: Jake McGrath explains what Second Wind does, with captions">
+      <source src="/video/meet-jake-v3.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="/video/meet-jake-v3.mp4">Download it here</a>.
     </video>
     <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a></div>
     <details><summary>Read what Jake says</summary><p>Hi, I'm Jake from Second Wind. I help small business owners get hours back every week using AI to do the jobs that eat your nights. Things like answering missed calls, chasing unpaid invoices and replying to the same customer questions over and over again. I set it up for you. You don't have to be good with computers and you stay in charge of everything. The first shop I did this for was a small fabric boutique. The owner is now saving 10 to 12 hours every single week. If you're running a business and you're flat out, book a 30-minute free Zoom call.</p></details>

@@ -1307,14 +1307,14 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" required></label>
       <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
       <label>What would you most like off your plate? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering the same customer questions"></textarea></label>
-      <button class="btn btn-primary btn-lg" type="submit">Book my free check</button>
+      <button class="btn btn-primary btn-lg" type="submit">Get in touch</button>
       <p class="next-title">What happens next</p>
       <ol class="next-steps" aria-label="What happens next">
-        <li><b>Jake gets in touch by the next business day to find a time.</b></li>
-        <li><b>We go through your shop together over Zoom.</b></li>
-        <li><b>You get your one-page report to keep.</b></li>
+        <li><b>Jake gives you a ring by the next business day.</b></li>
+        <li><b>We have a relaxed chat about your business and where we could save you time.</b></li>
+        <li><b>If it's a good fit, you get a clear written plan. No obligation.</b></li>
       </ol>
-      <small>Free, done over Zoom, with no obligation. See the <a href="#privacy">privacy policy</a>.</small>
+      <small>Free, with no obligation. See the <a href="#privacy">privacy policy</a>.</small>
       <div class="thanks" hidden></div>
     </form>
   </div>
@@ -1735,7 +1735,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" required></label>
       <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
       <label>What's your biggest admin headache? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering emails at night"></textarea></label>
-      <button class="btn btn-primary btn-lg" type="submit">Book my free check</button>
+      <button class="btn btn-primary btn-lg" type="submit">Get in touch</button>
       <small>Free, with no obligation. We'll get back to you by the next business day. See the <a href="#privacy">privacy policy</a>.</small>
       <div class="thanks" hidden></div>
     </form>
@@ -1784,12 +1784,12 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0412 345 678" required></label>
       <label>Email<input name="email" type="email" inputmode="email" autocomplete="email" required></label>
       <label>What takes up most of your week? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="busywork" rows="2" placeholder="Answering the same questions, updating stock, paperwork..."></textarea></label>
-      <button class="btn btn-primary btn-lg" type="submit">Ring me back</button>
+      <button class="btn btn-primary btn-lg" type="submit">Get in touch</button>
       <p class="next-title">What happens next</p>
       <ol class="next-steps" aria-label="What happens next">
-        <li><b>Jake gets in touch by the next business day to find a time.</b></li>
-        <li><b>A relaxed 30-min Zoom chat about your shop. You leave with a one-page report and 3 time-savers.</b></li>
-        <li><b>If we can help, you get a written quote within 48 hours. No pressure.</b></li>
+        <li><b>Jake gives you a ring by the next business day.</b></li>
+        <li><b>We have a relaxed chat about your business and where we could save you time.</b></li>
+        <li><b>If it's a good fit, you get a clear written plan. No obligation.</b></li>
       </ol>
       <small>Free, with no obligation. See the <a href="#privacy">privacy policy</a>.</small>
       <div class="thanks" hidden></div>
@@ -2562,7 +2562,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     t.textContent = 'Sending…';
     const r = await submit(f);
     const first = name.split(' ')[0];
-    t.textContent = r === 'fail' ? failMsg : `Thanks, ${first}! Jake will ring you on ${phone} by the next business day` + (f.dataset.src === 'techcheck' ? ' to book your Shop Tech Check.' : '.') + ' We\'ve also sent a short email to ' + email + '.' + (r === 'preview' ? ' (This is a preview, so nothing has been sent yet.)' : '');
+    t.textContent = r === 'fail' ? failMsg : `Thanks, ${first}! Jake will ring you on ${phone} by the next business day` + '.' + ' We\'ve also sent a short email to ' + email + '.' + (r === 'preview' ? ' (This is a preview, so nothing has been sent yet.)' : '');
     if (r !== 'fail' && f.id === 'start-form') t.insertAdjacentHTML('beforeend', '<p class="cal-now">Want to pick a time now? <a href="#start-book">Choose a time in the calendar below</a>.</p>');
     if (r === 'ok') { track('Lead'); f.querySelectorAll('input:not([type=hidden]), textarea').forEach(i => i.value = ''); }
   }));

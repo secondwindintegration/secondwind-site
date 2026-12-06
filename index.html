@@ -311,7 +311,7 @@ blockquote footer { margin-top: 10px; font: 400 17px var(--f-body); color: var(-
 .about p + p { margin-top: 16px; }
 .about .lede { max-width: 60ch; }
 .about-video { max-width: 960px; margin: 0 auto; text-align: center; }
-.about-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #12305a; box-shadow: 0 18px 40px rgba(16, 32, 58, .14); }
+.about-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #12302a; box-shadow: 0 18px 40px rgba(14, 50, 42, .16); }
 .about-video .tease-btns { justify-content: center; margin-top: 22px; }
 .about-video details { max-width: 640px; margin: 22px auto 0; text-align: left; }
 .about-video details p { color: var(--ink-2); }
@@ -899,6 +899,14 @@ summary { font-weight: 500; letter-spacing: -.015em; }
 
 /* ---- Homepage ---- */
 .el-hero { padding-block: clamp(56px, 9vw, 120px) clamp(40px, 6vw, 72px); }
+@media (max-width: 760px) {
+  .el-hero { padding-top: 20px; }
+  .el-status { margin-bottom: 24px; }
+}
+/* Phones: the sticky bar at the bottom already offers the free Shop Tech Check, so the header keeps just the logo and menu */
+@media (max-width: 480px) {
+  .nav a.nav-cta { display: none; }
+}
 .el-status { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; color: var(--ink-2); margin-bottom: 36px; }
 .el-status img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 .el-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
@@ -970,6 +978,23 @@ summary { font-weight: 500; letter-spacing: -.015em; }
 @media (min-width: 640px) { .el-stats { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .el-stats { grid-template-columns: repeat(4, 1fr); } }
 .el-stats > div { border-top: 1px solid var(--line); padding-top: 24px; }
+/* Phones: tighter spacing between sections, numbers two to a row, the example week in two columns */
+@media (max-width: 760px) {
+  section { padding-block: 48px; }
+  .el-stats { grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-top: 32px; }
+  .el-stats .el-l { font-size: 16px; }
+  .el-days { grid-template-columns: 1fr 1fr; overflow: visible; row-gap: 18px; }
+  .el-day { min-height: 0; padding: 0 0 12px; border-left: 0; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; }
+  .el-day:first-child { padding-top: 14px; }
+  .el-day h3 { margin-bottom: 10px; }
+}
+/* Time slider: show the whole track, not just the filled part */
+input[type=range] { background: linear-gradient(var(--accent), var(--accent)) 0/var(--p, 50%) 100% no-repeat, #cfdcd7; }
+@media (max-width: 420px) {
+  .btn { font-size: 15px; }
+  .btn-lg { font-size: 16px; gap: 12px; padding: 8px 8px 8px 20px; }
+  footer.site .btn { font-size: 16px; padding-left: 20px; }
+}
 .el-n { font-size: clamp(56px, 6.4vw, 84px); font-weight: 500; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
 .el-acc { color: var(--accent); }
 .el-l { margin-top: 14px; font-size: 17px; color: var(--ink-2); max-width: 24ch; }
@@ -990,6 +1015,10 @@ summary { font-weight: 500; letter-spacing: -.015em; }
 .proj-grid h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
 .proj-grid p { margin-top: 6px; color: var(--ink-2); font-size: 18px; }
 .case-care { display: grid; gap: 28px; }
+.about-tri { display: grid; gap: 28px; margin-top: clamp(48px,6vw,80px); align-items: center; }
+.about-tri img { width: 100%; max-width: 360px; height: auto; border-radius: 24px; display: block; }
+.about-tri p + p { margin-top: 16px; }
+@media (min-width: 900px) { .about-tri { grid-template-columns: 360px 1fr; gap: 64px; } }
 @media (min-width: 900px) { .case-care { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } }
 .care-list { list-style: none; margin: 0; padding: 0; }
 .care-list li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--line); font-size: 18px; }
@@ -1048,8 +1077,15 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 .consent input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 /* Home video */
 .el-vid { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 900px) { .el-vid { grid-template-columns: 7fr 5fr; gap: 80px; } }
-.el-phone { justify-self: center; width: min(100%, 340px); border-radius: 28px; overflow: hidden; background: #0f1b19; box-shadow: var(--shadow-2); }
+.el-vid { gap: 28px; }
+.el-vid-more .el-p { margin-top: 0; }
+@media (min-width: 900px) {
+  .el-vid { grid-template-columns: 7fr 5fr; column-gap: 80px; row-gap: 24px; grid-template-areas: "head video" "more video"; }
+  .el-vid-head { grid-area: head; align-self: end; }
+  .el-vid-more { grid-area: more; align-self: start; }
+  .el-vid .el-phone { grid-area: video; }
+}
+.el-phone { justify-self: center; width: min(78%, 300px); border-radius: 28px; overflow: hidden; background: #0f1b19; box-shadow: var(--shadow-2); }
 .el-phone video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #0f1b19; }
 .el-tx { margin-top: 24px; max-width: 60ch; }
 .el-tx summary { cursor: pointer; padding-block: 14px; font-weight: 600; }
@@ -1133,19 +1169,20 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 
 <section class="line" id="watch" aria-labelledby="h-watch">
   <div class="wrap el-vid">
-    <div>
-      <p class="kicker">Watch</p>
+    <div class="el-vid-head">
       <h2 class="h2" id="h-watch">Hear it from Jake</h2>
-      <p class="el-lead">Missed calls, unpaid invoices, the same customer questions over and over. Jake explains, in under a minute, how we take those jobs off your plate.</p>
-      <p class="el-p">The video plays without sound and has captions. Tap it for sound.</p>
-      <details class="el-tx"><summary>Read what Jake says</summary><p>Hi, I'm Jake McGrath from Second Wind. I help small business owners get hours back every week, using AI to do the jobs that eat your nights. Things like answering missed calls, chasing unpaid invoices, and replying to the same customer questions over and over. I set it all up for you. You don't need to be good with computers, and you stay in charge of everything. The first shop I did this for was a small fabric boutique. The owner's now saving 10 to 12 hours a week. If you're running a business and you're flat out, book a free 30-minute chat on Zoom. No pressure, we'll just look at where your time's going.</p></details>
-      <p class="el-links"><a href="#tech-check">Book a free Shop Tech Check →</a><a href="#about">More about Jake →</a></p>
+      <p class="el-lead">In under a minute, Jake explains how we take missed calls, unpaid invoices and the same old customer questions off your plate.</p>
     </div>
     <div class="el-phone">
       <video id="home-video" controls muted playsinline loop preload="metadata" poster="/img/meet-jake-reel-poster.jpg" width="1080" height="1920" aria-label="Video with captions: Jake McGrath explains how Second Wind takes missed calls, invoice chasing and customer questions off your plate">
         <source src="/video/meet-jake-reel.mp4" type="video/mp4">
         Your browser can't play this video. <a href="/video/meet-jake-reel.mp4">Download it here</a>.
       </video>
+    </div>
+    <div class="el-vid-more">
+      <p class="el-p">The video plays without sound and has captions. Tap it for sound.</p>
+      <details class="el-tx"><summary>Read what Jake says</summary><p>Hi, I'm Jake McGrath from Second Wind. I help small business owners get hours back every week, using AI to do the jobs that eat your nights. Things like answering missed calls, chasing unpaid invoices, and replying to the same customer questions over and over. I set it all up for you. You don't need to be good with computers, and you stay in charge of everything. The first shop I did this for was a small fabric boutique. The owner's now saving 10 to 12 hours a week. If you're running a business and you're flat out, book a free 30-minute chat on Zoom. No pressure, we'll just look at where your time's going.</p></details>
+      <p class="el-links"><a href="#tech-check">Book a free Shop Tech Check →</a><a href="#about">More about Jake →</a></p>
     </div>
   </div>
 </section>
@@ -1176,14 +1213,13 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 </section>
 
 <section class="line" id="hi-jake">
-  <div class="wrap el-two">
-    <div class="el-photo"><img loading="lazy" decoding="async" src="/img/jake-mcgrath.jpg" alt="Jake McGrath, founder of Second Wind Integration" width="720" height="828"></div>
-    <div>
+  <div class="wrap">
+    <div style="max-width:760px">
       <p class="kicker">About</p>
       <h2 class="h2">A real person, who picks up the phone</h2>
       <p class="el-lead">I'm Jake McGrath. I started Second Wind because I kept seeing good business owners buried in admin and sold tech they didn't need.</p>
       <p class="el-p">We work with businesses all over Australia over Zoom. We do the techy bits, you approve everything, and you're never locked in.</p>
-      <p class="el-links"><a href="#about">Watch my one-minute intro →</a><a href="tel:0417813548">Ring Jake: 0417 813 548</a></p>
+      <p class="el-links"><a href="#about">More about Jake →</a><a href="tel:0417813548">Ring Jake: 0417 813 548</a></p>
     </div>
   </div>
 </section>
@@ -1270,7 +1306,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <label>Your business<input name="business" autocomplete="organization" required></label>
       <label>Phone or email<input name="contact" autocomplete="tel" required></label>
       <label>What would you most like off your plate? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering the same customer questions"></textarea></label>
-      <button class="btn btn-primary btn-lg" type="submit">Book my free Shop Tech Check</button>
+      <button class="btn btn-primary btn-lg" type="submit">Book my free check</button>
       <p class="next-title">What happens next</p>
       <ol class="next-steps" aria-label="What happens next">
         <li><b>Jake gets in touch by the next business day to find a time.</b></li>
@@ -1433,7 +1469,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <li><span class="el-step">3</span><div><h3>A 50% deposit books your start</h3><p>Your first helper is up and running within 2 weeks of your go-ahead, once we have your logins. The other 50% is due at handover, once everything is set up and you've been shown how it works.</p></div></li>
       <li><span class="el-step">4</span><div><h3>Care, if you'd like it</h3><p>After your support period, a month-to-month Care plan keeps everything running and updated. Cancel with 30 days' notice.</p></div></li>
     </ol>
-    <div class="el-actions"><a class="btn btn-primary btn-lg" href="#zoom-chat">Get a quote: book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+    <div class="el-actions"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
 
     <h3 class="tier-group">What we can set up</h3>
     <div class="tiers">
@@ -1468,7 +1504,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <table class="fit">
         <thead><tr><th>You could...</th><th>Why Second Wind instead</th></tr></thead>
         <tbody>
-          <tr><td>Do nothing</td><td>You get back hours every week, with the setup done and checked for you.</td></tr>
+          <tr><td>Do nothing</td><td>With us, you get hours back every week, with the setup done and checked for you.</td></tr>
           <tr><td>Use the government's Digital Solutions (ASBAS) advice</td><td>That's advice, and it's a great place to start. We set it up on your accounts and train you on it.</td></tr>
           <tr><td>Use the AI in Shopify or Canva yourself</td><td>Those are tools. We connect them up and teach you a routine.</td></tr>
           <tr><td>Hire a freelancer online</td><td>We're Australian, you can ring us, and we stay on to support you.</td></tr>
@@ -1607,9 +1643,9 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 <section style="padding-top:clamp(44px,6vw,72px)">
   <div class="wrap about-video">
     <h2 class="h2" style="font-size:clamp(26px,3.2vw,36px);margin-bottom:20px">A message from the owner</h2>
-    <video controls playsinline preload="metadata" poster="/img/meet-jake-poster.jpg" width="1920" height="1080" aria-label="Video: Jake McGrath explains what Second Wind does, with captions">
-      <source src="/video/meet-jake.mp4" type="video/mp4">
-      Your browser can't play this video. <a href="/video/meet-jake.mp4">Download it here</a>.
+    <video controls playsinline preload="metadata" poster="/img/about-jake-poster.jpg" width="1920" height="1080" aria-label="Video: Jake McGrath explains what Second Wind does, with captions">
+      <source src="/video/about-jake.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="/video/about-jake.mp4">Download it here</a>.
     </video>
     <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a></div>
     <details><summary>Read what Jake says</summary><p>Hi, I'm Jake from Second Wind. I help small business owners get hours back every week using AI to do the jobs that eat your nights. Things like answering missed calls, chasing unpaid invoices and replying to the same customer questions over and over again. I set it up for you. You don't have to be good with computers and you stay in charge of everything. The first shop I did this for was a small fabric boutique. The owner is now saving 10 to 12 hours every single week. If you're running a business and you're flat out, book a 30-minute free Zoom call.</p></details>
@@ -1619,8 +1655,15 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <h1 class="h2" style="margin-top:14px">Hi, I'm Jake. I'll always pick up the phone.</h1>
     <p class="lede" style="margin-top:18px"><b style="color:var(--ink)">You'll work with Second Wind — a real company, not a call centre. Non-tech owners are very welcome.</b></p>
     <p class="lede" style="margin-top:18px">I started Second Wind because I watched good, established shops lose customers to big online stores. They didn't lose them because their products were worse. They just didn't have time for marketing.</p>
-    <p class="lede">I'm also an endurance athlete. A "second wind" is the moment the hard part gets easier, and that's what I want for your week.</p>
-    <p class="lede" style="margin-top:18px">We check everything before it reaches you, nothing goes out without your OK, and we reply to every call and email by the next business day.</p>
+  </div>
+  <div class="wrap about-tri">
+    <img src="/img/jake-triathlon.jpg" width="560" height="700" loading="lazy" decoding="async" alt="Jake McGrath running along a beach boardwalk during a triathlon">
+    <div>
+      <p class="kicker">Away from the desk</p>
+      <h2 class="h2" style="margin-top:14px">Why it's called Second Wind</h2>
+      <p class="lede" style="margin-top:18px">I'm an endurance athlete, and triathlons have taught me most of what I know about hard work. You turn up when you don't feel like it, you take it one step at a time, and you finish what you start.</p>
+      <p class="lede">A "second wind" is the moment in a long race when the hard part suddenly gets easier. That's what I want for your week.</p>
+    </div>
   </div>
 </section>
 
@@ -1690,7 +1733,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <label>Your business<input name="business" autocomplete="organization" required></label>
       <label>Phone or email<input name="contact" autocomplete="tel" required></label>
       <label>What's your biggest admin headache? <span style="font-weight:400;color:var(--ink-2)">(optional)</span><textarea name="headache" rows="3" placeholder="For example: answering emails at night"></textarea></label>
-      <button class="btn btn-primary btn-lg" type="submit">Book my free Shop Tech Check</button>
+      <button class="btn btn-primary btn-lg" type="submit">Book my free check</button>
       <small>Free, with no obligation. We'll get back to you by the next business day. See the <a href="#privacy">privacy policy</a>.</small>
       <div class="thanks" hidden></div>
     </form>

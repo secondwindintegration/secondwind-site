@@ -74,7 +74,11 @@ describe('buildMessage', () => {
     assert.match(text, /I'll give you a ring on 0412 345 678 within one business day/);
     assert.match(text, /just reply to this email/);
     assert.match(text, /just have a chat about your business/);
-    assert.match(text, /Jake McGrath\nSecond Wind Integration/);
+    assert.match(text, /Jake McGrath\nFounder, Second Wind Integration/);
+    assert.match(text, /ABN 39 445 477 450/);
+    assert.ok(html.includes('/img/email-logo.png'));
+    assert.ok(html.includes('alt="Second Wind Integration"'));
+    assert.match(html, /sent an enquiry at secondwindintegration.com/);
     assert.ok(text.includes(BOOKING_URL));
     assert.ok(text.includes(PHONE_DISPLAY));
     assert.ok(html.includes('Hi Sarah,'));

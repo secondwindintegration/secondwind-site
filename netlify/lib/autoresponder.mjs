@@ -12,6 +12,10 @@ export const BOOKING_URL = 'https://calendly.com/jake-secondwindintegration/30mi
 export const PHONE_DISPLAY = '0417 813 548';
 export const PHONE_TEL = '0417813548';
 export const OWNER_EMAIL = 'jake@secondwindintegration.com';
+export const SITE_URL = 'https://secondwindintegration.com';
+export const SITE_DISPLAY = 'secondwindintegration.com';
+export const LOGO_URL = `${SITE_URL}/img/email-logo.png`;
+export const ABN = '39 445 477 450';
 export const DEFAULT_FROM = `Jake McGrath <${OWNER_EMAIL}>`;
 
 export const ENQUIRY_SOURCES = new Set(['techcheck', 'contact', 'start']);
@@ -80,6 +84,25 @@ export function phoneFrom(data) {
   return /\d{6,}/.test(cleaned.replace(/\D/g, '')) ? cleaned.slice(0, 24) : '';
 }
 
+// Jake's email signature. The same HTML is in tools/email-signature.html for his own email app.
+export function signatureHtml({ withNotice = false } = {}) {
+  const a = 'color:#0e6b5c;text-decoration:none;';
+  const notice = withNotice
+    ? `<p style="margin:16px 0 0;font-size:12px;line-height:1.5;color:#8a8f98;">You're getting this because you sent an enquiry at ${SITE_DISPLAY}. Second Wind Integration · ABN ${ABN}</p>`
+    : '';
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;">
+  <tr>
+    <td style="padding:0 14px 0 0;vertical-align:top;"><img src="${LOGO_URL}" width="44" height="44" alt="Second Wind Integration" style="display:block;border:0;border-radius:10px;"></td>
+    <td style="padding:0 0 0 14px;border-left:2px solid #0e6b5c;vertical-align:top;font-size:14px;line-height:1.5;color:#1b1d22;">
+      <b style="font-size:16px;">Jake McGrath</b><br>
+      <span style="color:#555b65;">Founder, Second Wind Integration</span><br>
+      <a href="tel:${PHONE_TEL}" style="${a}">${PHONE_DISPLAY}</a> &nbsp;·&nbsp; <a href="mailto:${OWNER_EMAIL}" style="${a}">${OWNER_EMAIL}</a><br>
+      <a href="${SITE_URL}" style="${a}">${SITE_DISPLAY}</a>
+    </td>
+  </tr>
+</table>${notice}`;
+}
+
 export function buildMessage(data) {
   const name = firstName(data && data.name);
   const phone = phoneFrom(data);
@@ -100,9 +123,15 @@ export function buildMessage(data) {
     BOOKING_URL,
     '',
     'Talk soon,',
+    'Jake',
+    '',
+    '--',
     'Jake McGrath',
-    'Second Wind Integration',
-    PHONE_DISPLAY,
+    'Founder, Second Wind Integration',
+    `${PHONE_DISPLAY} · ${OWNER_EMAIL}`,
+    SITE_DISPLAY,
+    '',
+    `You're getting this because you sent an enquiry at ${SITE_DISPLAY}. Second Wind Integration · ABN ${ABN}`,
     '',
   ].join('\n');
 
@@ -115,7 +144,10 @@ export function buildMessage(data) {
     <p style="${p}">${escapeHtml(ring)}</p>
     <p style="${p}">${escapeHtml(check)}</p>
     <p style="${p}">Rather pick a time yourself? <a href="${BOOKING_URL}" style="color:#0e6b5c;">Choose one that suits here</a>.</p>
-    <p style="margin:24px 0 0;">Talk soon,<br>Jake McGrath<br>Second Wind Integration<br><a href="tel:${PHONE_TEL}" style="color:#0e6b5c;">${PHONE_DISPLAY}</a></p>
+    <p style="margin:24px 0 20px;">Talk soon,<br>Jake</p>
+    <div style="border-top:1px solid #e3e6ea;padding-top:20px;">
+${signatureHtml({ withNotice: true })}
+    </div>
   </div>
 </body>
 </html>`;

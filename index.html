@@ -1711,7 +1711,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <li><p><b style="color:var(--ink)">We tell you honestly</b> whether we can help and which package fits. You get a written quote within 48 hours.</p></li>
     </ol>
     <div class="cal" id="calendar">
-      <iframe src="https://calendly.com/jake-secondwindintegration/30min?hide_gdpr_banner=1&amp;primary_color=1f3a5f&amp;embed_type=Inline&amp;embed_domain=secondwindintegration.com" title="Pick a time for your free Shop Tech Check with Jake" loading="lazy"></iframe>
+      <iframe src="https://calendly.com/jake-secondwindintegration/30min?hide_gdpr_banner=1&amp;primary_color=0e6b5c&amp;embed_type=Inline&amp;embed_domain=secondwindintegration.com" title="Pick a time for your free Shop Tech Check with Jake" loading="lazy"></iframe>
     </div>
     <p class="cal-alt">Calendar not showing? <a href="https://calendly.com/jake-secondwindintegration/30min" target="_blank" rel="noopener">Open our booking calendar in a new tab</a>.</p>
   </div>
@@ -1769,7 +1769,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
         <li><span class="tick">✓</span>You approve everything before it goes out</li>
         <li><span class="tick">✓</span>Founding Shops get a special founding-member price</li>
       </ul>
-      <figure class="mini-quote"><blockquote>“He was patient, explained everything in plain English, and is always a phone call away.”</blockquote><figcaption>Estelle, owner of Julia's Fabric Boutique</figcaption></figure>
+      <figure class="mini-quote"><blockquote>“Now our posts go out every week, and I just check them and press approve.”</blockquote><figcaption>Estelle, owner of Julia's Fabric Boutique<span class="cite-note">A family business, and our first client</span></figcaption></figure>
       </div>
     </div>
     <form class="form lead-form" id="start-form" name="start-enquiry" method="POST" action="/enquiry.html" data-netlify="true" netlify-honeypot="company" data-src="start" aria-label="Ask Jake to ring you" novalidate>
@@ -1798,7 +1798,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
   <div class="wrap">
     <div class="sec-head"><p class="kicker">Book now</p><h2 class="h2">Pick a time for your free chat</h2><p class="lede">Choose a day and time that suits you. It's a 30-minute Zoom call with Jake, and the link comes to you by email. Free, with no obligation.</p></div>
     <div class="cal">
-      <iframe src="https://calendly.com/jake-secondwindintegration/30min?hide_gdpr_banner=1&amp;primary_color=1f3a5f&amp;embed_type=Inline&amp;embed_domain=secondwindintegration.com" title="Pick a time for your free chat with Jake" loading="lazy"></iframe>
+      <iframe src="https://calendly.com/jake-secondwindintegration/30min?hide_gdpr_banner=1&amp;primary_color=0e6b5c&amp;embed_type=Inline&amp;embed_domain=secondwindintegration.com" title="Pick a time for your free chat with Jake" loading="lazy"></iframe>
     </div>
     <p class="cal-alt">Calendar not showing? <a href="https://calendly.com/jake-secondwindintegration/30min" target="_blank" rel="noopener">Open the booking calendar in a new tab</a>, or ring Jake on <a href="tel:0417813548">0417 813 548</a>.</p>
   </div>
@@ -1990,6 +1990,21 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 
     <h2>Changes to these terms</h2>
     <p>We may update these terms from time to time. The terms that apply to your work are the ones on this page on the date of your quote.</p>
+  </div>
+</section>
+</main>
+
+<main class="page" id="not-found" hidden>
+<section style="padding-top:clamp(44px,6vw,72px)">
+  <div class="wrap legal guide">
+    <p class="kicker">Page not found</p>
+    <h1 class="h2" style="margin-top:12px">Sorry, we can't find that page</h1>
+    <p class="lede" style="margin-top:16px">The link may be old, or there may be a typo in the address. These will get you where you need to go.</p>
+    <div class="guide-list">
+      <a href="#home"><b>Home</b><span>See how we give shop owners hours back every week.</span></a>
+      <a href="#services"><b>What we do</b><span>The jobs we take off your plate.</span></a>
+      <a href="#contact"><b>Contact Jake</b><span>Book a free Shop Tech Check, or ring 0417 813 548.</span></a>
+    </div>
   </div>
 </section>
 </main>
@@ -2189,34 +2204,6 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       x.fillStyle = g; x.fillRect(0, 0, w, h);
     }
   }
-  /* Hero: a stack of folded fabric on a shop counter, with a price tag */
-  function heroFabric() {
-    if (!document.getElementById('hero-fabric')) return;
-    const c = $('hero-fabric'), r = c.getBoundingClientRect(), W = r.width, H = r.height;
-    if (!W) return;
-    const d = Math.min(devicePixelRatio || 1, 2), x = c.getContext('2d');
-    c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-    const wall = x.createLinearGradient(0, 0, 0, H); wall.addColorStop(0, '#f4efe7'); wall.addColorStop(1, '#e8e0d3');
-    x.fillStyle = wall; x.fillRect(0, 0, W, H);
-    const top = H * .78; x.fillStyle = '#b08a64'; x.fillRect(0, top, W, H - top); x.fillStyle = '#9a7552'; x.fillRect(0, top, W, 4);
-    const folds = [['#3d4a63', '#4d5c7a'], ['#c9b79c', '#d8c8ae'], ['#b85c5c', '#c87272'], ['#8fa58f', '#a3b8a2']];
-    const fw = W * .52, fx = W * .14, fh = H * .13;
-    function rr(px, py, w, h, rad) { x.beginPath(); x.moveTo(px + rad, py); x.arcTo(px + w, py, px + w, py + h, rad); x.arcTo(px + w, py + h, px, py + h, rad); x.arcTo(px, py + h, px, py, rad); x.arcTo(px, py, px + w, py, rad); x.closePath(); }
-    folds.forEach(([c1, c2], i) => {
-      const y = top - (i + 1) * fh + 2, off = (i % 2 ? 6 : -4);
-      x.fillStyle = 'rgba(0,0,0,.12)'; rr(fx + off + 3, y + 4, fw, fh, 8); x.fill();
-      const g = x.createLinearGradient(0, y, 0, y + fh); g.addColorStop(0, c2); g.addColorStop(1, c1);
-      x.fillStyle = g; rr(fx + off, y, fw, fh, 8); x.fill();
-      x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(fx + off + fw * .78, y + 3); x.quadraticCurveTo(fx + off + fw * .74, y + fh / 2, fx + off + fw * .78, y + fh - 3); x.stroke();
-      x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(fx + off + 8, y + 3, fw * .6, 2);
-    });
-    const tx = fx + fw + W * .06, ty = top - fh * 3.1, tw = W * .26, th = fh * 1.7;
-    x.strokeStyle = '#7a6a55'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(fx + fw - 6, top - fh * 4 + 6); x.lineTo(tx + 10, ty + 8); x.stroke();
-    x.fillStyle = '#ffffff'; rr(tx, ty, tw, th, 6); x.fill(); x.strokeStyle = '#d6cfc3'; x.stroke();
-    x.fillStyle = '#1b1d22'; x.font = `700 ${Math.max(11, W * .036)}px "Atkinson Hyperlegible", sans-serif`; x.fillText('Sage linen', tx + 10, ty + th * .42);
-    x.fillStyle = '#1f3a5f'; x.font = `800 ${Math.max(12, W * .042)}px Manrope, sans-serif`; x.fillText('A$24 / m', tx + 10, ty + th * .8);
-  }
-  heroFabric();
   document.querySelectorAll('.arrival canvas').forEach((c, i) => drawFabric(c, fabrics[i], 64, 64));
 
   /* ---------- Example: drafts for a new arrival ---------- */
@@ -2255,29 +2242,6 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
   });
   show(0);
 
-  /* ---------- Shop photo stand-in: rolls of fabric on a shelf ---------- */
-  function shelf() {
-    if (!$('weave')) return;
-    const c = $('weave'), r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2), x = c.getContext('2d');
-    c.width = r.width * d; c.height = r.height * d; x.setTransform(d, 0, 0, d, 0, 0);
-    const W = r.width, H = r.height;
-    x.fillStyle = '#d9d2c6'; x.fillRect(0, 0, W, H);
-    const cols = ['#8fa58f', '#1f5a46', '#c9b79c', '#7b8fb0', '#b85c5c', '#e9e1d3', '#3d4a63', '#d9a441', '#6f9a74', '#a8706a'];
-    const rows = 3, rh = H / rows;
-    for (let rI = 0; rI < rows; rI++) {
-      const y0 = rI * rh;
-      x.fillStyle = '#8a6f52'; x.fillRect(0, y0 + rh - 10, W, 10);
-      const n = Math.max(6, Math.round(W / 46)), bw = W / n;
-      for (let i = 0; i < n; i++) {
-        const col = cols[(i * 3 + rI * 5) % cols.length], bx = i * bw + 3, bh = rh - 24;
-        const g = x.createLinearGradient(bx, 0, bx + bw - 6, 0);
-        g.addColorStop(0, 'rgba(0,0,0,.25)'); g.addColorStop(.35, 'rgba(255,255,255,.18)'); g.addColorStop(1, 'rgba(0,0,0,.3)');
-        x.fillStyle = col; x.fillRect(bx, y0 + 12, bw - 6, bh);
-        x.fillStyle = g; x.fillRect(bx, y0 + 12, bw - 6, bh);
-      }
-    }
-  }
-  addEventListener('resize', () => { if (!$('home').hidden) heroFabric(); if (!$('projects').hidden) shelf(); });
 
   /* ---------- Tabs ---------- */
   const tabs = [['tab-inbox', 'panel-inbox'], ['tab-stock', 'panel-stock']];
@@ -2343,8 +2307,11 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
   // Netlify deploy previews (xxx--secondwindintegration.netlify.app): forms still send (marked as a test), but the Meta Pixel stays off
   const previewHost = /\.netlify\.app$/.test(location.hostname);
   const pathOf = page => page.id === 'home' ? '/' : '/' + page.id;
+  // 404.html (built by tools/build_pages.py) marks the address that wasn't found
+  const nfPath = document.documentElement.hasAttribute('data-not-found') ? location.pathname : null;
   function parse() {
     const h = location.hash.slice(1);
+    if (location.pathname === nfPath) return { id: 'not-found' };
     if (!live) return { id: h };
     const p = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, '').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '');
     return p ? { id: ALIAS[p] || p, anchor: h } : { id: h };
@@ -2364,17 +2331,15 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     const navGo = document.querySelector('.nav-cta');
     if (navGo) { const tc = page.id === 'home'; navGo.href = tc ? '#tech-check' : '#zoom-chat'; navGo.querySelector('.nav-cta-label').innerHTML = '<span class="nav-cta-book">Book a free </span><span class="nav-cta-free">Free </span>Shop <br class="nav-cta-break">Tech Check'; }
     document.querySelectorAll('.nav-links a').forEach(a => { if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const T = {home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', guides:'Free guides | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
+    const T = {'not-found':'Page not found | Second Wind Integration', home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', guides:'Free guides | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
     if (T[page.id]) document.title = T[page.id];
     if (live) {
       if (location.pathname === '/' && h && page.id !== 'home') history.replaceState(null, '', pathOf(page) + (target && target !== page ? '#' + target.id : ''));
       let c = document.querySelector('link[rel=canonical]');
-      if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
-      c.href = 'https://secondwindintegration.com' + pathOf(page);
+      if (!c && page.id !== 'not-found') { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+      if (c) c.href = 'https://secondwindintegration.com' + pathOf(page);
       if (changed && window.fbq) fbq('track', 'PageView');
     }
-    if (page.id === 'home') heroFabric();
-    if (page.id === 'projects') shelf();
     if (target && target !== page) target.scrollIntoView(); else if (changed || h === page.id) scrollTo(0, 0);
   }
   // on the live site, links like #prices become real addresses like /prices
@@ -2415,6 +2380,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
   if (live && !previewHost && PIXEL_ID) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID);
+    fbq('track', 'PageView'); // the first page a visitor lands on (later page changes are tracked in route())
   }
   const track = (ev, data) => { if (window.fbq) fbq('track', ev, data); };
   document.addEventListener('click', e => {
@@ -2422,18 +2388,6 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     if (a) track('Contact', { method: a.href.startsWith('tel:') ? 'phone' : 'email' });
   });
   addEventListener('message', e => { if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') track('Schedule'); });
-  (function approveDemo() {
-    const card = document.querySelector('.real-card'); if (!card) return;
-    const btn = card.querySelector('.post-actions .ok'), st = document.getElementById('approve-status');
-    const reset = () => { card.classList.remove('press', 'done'); btn.textContent = 'Approve'; st.textContent = 'Drafted for you. Ready for your OK'; };
-    const run = () => {
-      card.classList.add('press');
-      setTimeout(() => { card.classList.remove('press'); card.classList.add('done'); btn.textContent = '✓ Approved'; st.textContent = 'Posted to Facebook'; }, 350);
-      setTimeout(reset, 3600);
-    };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setTimeout(run, 1800); setInterval(run, 6500);
-  })();
   addEventListener('hashchange', () => { route(); setMenu(false); });
   function setMenu(open) {
     $('nav-links').classList.toggle('open', open);
@@ -2466,29 +2420,6 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     if (!('IntersectionObserver' in window)) { cb(true); return; }
     new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), { threshold: .25 }).observe(el);
   }
-  (function heroReply() {
-    const card = $('hero-card'); if (!card || calm) return;
-    const reply = card.querySelector('.hero-reply'), st = card.querySelector('.hero-st'), ok = card.querySelector('.ok');
-    const full = reply.textContent, out = card.querySelector('.msg-out');
-    const dots = document.createElement('div'); dots.className = 'typing'; dots.innerHTML = '<i></i><i></i><i></i>'; dots.hidden = true;
-    card.insertBefore(dots, out);
-    let visible = true, running = false; onScreen(card, v => { visible = v; if (v && !running) loop(); });
-    async function loop() {
-      running = true;
-      while (visible && !$('home').hidden) {
-        card.className = 'msg-card pre'; ok.textContent = 'Approve'; st.textContent = 'Drafting a reply for you…'; reply.textContent = '';
-        await wait(500); card.className = 'msg-card s1';
-        await wait(900); dots.hidden = false;
-        await wait(1300); dots.hidden = true; card.className = 'msg-card';
-        await typeInto(reply, full, 24);
-        await wait(500); st.textContent = 'Waiting for you at 8 am · Reply drafted for you';
-        await wait(1800); card.classList.add('press');
-        await wait(300); card.classList.remove('press'); card.classList.add('sent'); ok.textContent = '✓ Sent'; st.textContent = 'Sent at 8:02 am, after your OK';
-        await wait(4500);
-      }
-      running = false;
-    }
-  })();
 
   const SCENES = {
     call: { top: '<span class="av">RT</span><span>Customer<small>0412 *** 318</small></span>',

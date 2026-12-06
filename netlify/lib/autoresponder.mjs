@@ -98,9 +98,9 @@ export function buildMessage(data) {
   <div style="max-width:560px;padding:24px;">
     <p style="margin:0 0 16px;">${helloHtml}</p>
     <p style="margin:0 0 16px;">Thanks for writing to us. We've got your enquiry, and we'll be in touch within one business day.</p>
-    <p style="margin:0 0 16px;">If you'd like to pick a time, our booking calendar is here:<br><a href="${BOOKING_URL}" style="color:#1f3a5f;">${BOOKING_URL}</a></p>
-    <p style="margin:0 0 16px;">Or ring us on <a href="tel:${PHONE_TEL}" style="color:#1f3a5f;">${PHONE_DISPLAY}</a>.</p>
-    <p style="margin:24px 0 0;">Second Wind Integration<br><a href="mailto:${OWNER_EMAIL}" style="color:#1f3a5f;">${OWNER_EMAIL}</a></p>
+    <p style="margin:0 0 16px;">If you'd like to pick a time, our booking calendar is here:<br><a href="${BOOKING_URL}" style="color:#0e6b5c;">${BOOKING_URL}</a></p>
+    <p style="margin:0 0 16px;">Or ring us on <a href="tel:${PHONE_TEL}" style="color:#0e6b5c;">${PHONE_DISPLAY}</a>.</p>
+    <p style="margin:24px 0 0;">Second Wind Integration<br><a href="mailto:${OWNER_EMAIL}" style="color:#0e6b5c;">${OWNER_EMAIL}</a></p>
   </div>
 </body>
 </html>`;

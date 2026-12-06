@@ -52,3 +52,13 @@ for pid, (title, desc) in PAGES.items():
     page = sub(rf'<main class="page" id="{pid}" hidden>', f'<main class="page" id="{pid}">', page)
     (ROOT / f'{pid}.html').write_text(page, encoding='utf-8')
     print('built', f'{pid}.html')
+
+# 404.html: Netlify shows this (with a real "not found" status) for any address that doesn't exist
+page = src
+page = sub(r'<html lang="en-AU">', '<html lang="en-AU" data-not-found>', page)
+page = sub(r'<title>[^<]*</title>', '<title>Page not found | Second Wind Integration</title>\n<meta name="robots" content="noindex">', page)
+page = sub(r'<link rel="canonical" href="[^"]*">\n', '', page)
+page = sub(r'<main class="page" id="home">', '<main class="page" id="home" hidden>', page)
+page = sub(r'<main class="page" id="not-found" hidden>', '<main class="page" id="not-found">', page)
+(ROOT / '404.html').write_text(page, encoding='utf-8')
+print('built 404.html')

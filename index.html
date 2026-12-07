@@ -2817,7 +2817,8 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
   });
   (function reveal() {
     if (calm || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    // threshold 0 + bottom margin: a fixed % threshold never fires on very tall blocks (long articles stayed blank on phones)
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('main.page > section:not(.hero) > .wrap, main.page > header.hero .founding').forEach(w => { w.classList.add('reveal'); io.observe(w); });
   })();
 

@@ -1128,22 +1128,16 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 /* Learn hub and AI tips (2026-12) */
 .learn h2 { margin-top: 48px; }
 .tip-list { display: grid; gap: 16px; margin-top: 20px; }
-.tip-card { display: block; padding: 26px 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; }
+.tip-card { display: grid; grid-template-columns: clamp(92px, 18vw, 150px) 1fr; gap: clamp(16px, 2.6vw, 28px); align-items: center; padding: clamp(14px, 2vw, 20px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; }
 .tip-card b { display: block; font-size: clamp(21px, 2.2vw, 24px); font-weight: 600; line-height: 1.3; margin-top: 8px; }
-.tip-card > span:last-child { display: block; color: var(--ink-2); margin-top: 8px; font-size: 17px; }
+.tip-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; border: 1px solid var(--line); }
+.tip-card div > span:last-child { display: block; color: var(--ink-2); margin-top: 8px; font-size: 17px; }
+@media (max-width: 520px) { .tip-card b { font-size: 18px; } .tip-card div > span:last-child { font-size: 15px; margin-top: 6px; } .tip-tag { font-size: 13px; } }
 .tip-tag { display: block; font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
 .tip-tag i { font-style: normal; color: var(--ink-2); }
 .tip-tag time { color: var(--ink-2); font-weight: 500; }
 @media (hover: hover) { .tip-card:hover { border-color: var(--accent); } }
 .learn .guide-list { margin-top: 20px; }
-.quick-tips { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
-.quick-tips details { padding: 0 24px; border-top: 0; border-bottom: 1px solid var(--line); }
-.quick-tips details:last-child { border-bottom: 0; }
-.quick-tips summary { padding: 20px 44px 20px 0; font-family: inherit; font-weight: 600; font-size: 18px; color: var(--ink); }
-.quick-tips summary::after { top: 12px; }
-.quick-tips details p { margin: 0; padding: 0 0 12px; }
-.quick-tips details ol { margin-bottom: 12px; }
-.quick-tips .qt-img { padding-bottom: 20px; font-size: 16px; }
 .tip-meta { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
 .guide .eg-box ul { margin: 0; }
 .guide .eg-box li { color: var(--ink); }
@@ -2069,46 +2063,50 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <h1 class="h2" style="margin-top:12px">AI tips and guides for busy owners</h1>
     <p class="lede" style="margin-top:16px">Short, practical tips on using AI and simple systems in your business. Things you can try yourself this week, and how to tell when it's worth getting help.</p>
 
-    <!-- To add a tip: copy one <a class="tip-card"> below (newest first) and link it to the new page.
-         A new page also needs: a <main class="page" id="..."> copied from #ai-business-plans,
-         its title in tools/build_pages.py PAGES and in the router's T map, a line in .gitignore and sitemap.xml. -->
-    <h2>AI tips</h2>
+    <!-- To add a tip: copy one <a class="tip-card"> below (newest first) and point it at the new page and its graphic.
+         A new page also needs: a <main class="page" id="..."> copied from #email-templates, its title in
+         tools/build_pages.py PAGES and in the router's T map, a line in .gitignore and sitemap.xml,
+         and a 1080x1350 graphic in img/ (made from project files second-wind/learn-graphics/source). -->
     <div class="tip-list">
       <a class="tip-card" href="#ai-business-plans">
-        <span class="tip-tag">AI security and data <i aria-hidden="true">·</i> <time datetime="2026-12-08">8 Dec 2026</time></span>
+        <img src="/img/tip-ai-business-plans.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <div><span class="tip-tag">AI security and data <i aria-hidden="true">·</i> <time datetime="2026-12-08">8 Dec 2026</time></span>
         <b>Is it safe to put your business information into ChatGPT or Claude?</b>
-        <span>Personal plans vs business plans, what each one does with your chats, and how to turn off training.</span>
+        <span>Personal plans vs business plans, what each one does with your chats, and how to turn off training.</span></div>
+      </a>
+      <a class="tip-card" href="#christmas-pickup-reminders">
+        <img src="/img/tip-christmas-pickups.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <div><span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
+        <b>Christmas order and lay-by pick-up reminders</b>
+        <span>Three small habits that keep the busiest weeks calm.</span></div>
+      </a>
+      <a class="tip-card" href="#missed-call-text-back">
+        <img src="/img/tip-missed-calls.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <div><span class="tip-tag">Guide <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
+        <b>Missed calls: how to stop losing customers when you can't pick up</b>
+        <span>What a good text back says, example texts, and what you can do yourself today.</span></div>
+      </a>
+      <a class="tip-card" href="#invoice-reminders">
+        <img src="/img/tip-invoice-reminders.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <div><span class="tip-tag">Guide <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
+        <b>Invoice reminders: get paid on time without the awkward chasing</b>
+        <span>A simple reminder schedule, wording you can copy, and the reminders already in Xero and MYOB.</span></div>
+      </a>
+      <a class="tip-card" href="#batch-facebook-posts">
+        <img src="/img/tip-batch-facebook-posts.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <div><span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-03">3 Dec 2026</time></span>
+        <b>Batch a week of Facebook posts in one 30-minute sitting</b>
+        <span>Write the week in one go, schedule it, and get on with the shop.</span></div>
+      </a>
+      <a class="tip-card" href="#email-templates">
+        <img src="/img/tip-email-templates.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
+        <div><span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-01">1 Dec 2026</time></span>
+        <b>Save your top 5 answers as email templates</b>
+        <span>The five answers worth saving, and how to set templates up in Gmail and Outlook.</span></div>
       </a>
     </div>
 
-    <h2>Guides</h2>
-    <div class="guide-list">
-      <a href="#missed-call-text-back"><b>Missed calls</b><span>How to stop losing customers when you can't pick up.</span></a>
-      <a href="#invoice-reminders"><b>Invoice reminders</b><span>Get paid on time without the awkward chasing.</span></a>
-    </div>
-
-    <h2>Quick tips</h2>
-    <div class="quick-tips">
-      <details>
-        <summary>Save your top 5 answers as email templates</summary>
-        <p>Use Templates in Gmail or My Templates in Outlook. Write each answer once, then reuse it in a click.</p>
-        <ol><li>Opening hours and where to find us</li><li>Do you do special orders?</li><li>Delivery and pick-up</li><li>Returns and exchanges</li><li>How to pay or book</li></ol>
-        <p class="qt-img"><a href="/img/tip-email-templates.jpg" target="_blank" rel="noopener">See this tip as a graphic</a></p>
-      </details>
-      <details>
-        <summary>Batch a week of Facebook posts in one 30-minute sitting</summary>
-        <p>Schedule them in Meta Business Suite, then get on with the shop.</p>
-        <ol><li>Pick one quiet half hour</li><li>Write the week's posts in one go</li><li>Schedule them in Meta Business Suite</li></ol>
-        <p class="qt-img"><a href="/img/tip-batch-facebook-posts.jpg" target="_blank" rel="noopener">See this tip as a graphic</a></p>
-      </details>
-      <details>
-        <summary>Christmas order and lay-by pick-up reminders</summary>
-        <p>Three small habits keep the week calm.</p>
-        <ol><li>One list for every order and lay-by</li><li>A "your order is ready" text template</li><li>A Monday check on what hasn't been collected</li></ol>
-        <p class="qt-img"><a href="/img/tip-christmas-pickups.jpg" target="_blank" rel="noopener">See this tip as a graphic</a></p>
-      </details>
-    </div>
-    <p style="margin-top:32px">Prefer something to print? <a href="/free-ai-guide.pdf" target="_blank" rel="noopener">Get our free AI guide (PDF)</a>.</p>
+    <p style="margin-top:40px">Prefer something to print? <a href="/free-ai-guide.pdf" target="_blank" rel="noopener">Get our free AI guide (PDF)</a>.</p>
   </div>
 </section>
 </main>
@@ -2119,6 +2117,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <a class="back" href="#learn">← All tips and guides</a>
     <p class="kicker">Guide</p>
     <h1 class="h2" style="margin-top:12px">Missed calls: how to stop losing customers when you can't pick up</h1>
+    <p class="tip-meta">Published <time datetime="2026-12-05">5 December 2026</time></p>
     <p class="lede" style="margin-top:16px">You're serving a customer, up a ladder or driving between jobs, and the phone rings out. Plenty of callers won't leave a voicemail. They just ring the next business on the list. Here's how to catch those callers, including what you can do yourself today.</p>
 
     <h2>Why a missed call costs more than you think</h2>
@@ -2182,6 +2181,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <a class="back" href="#learn">← All tips and guides</a>
     <p class="kicker">Guide</p>
     <h1 class="h2" style="margin-top:12px">Invoice reminders: get paid on time without the awkward chasing</h1>
+    <p class="tip-meta">Published <time datetime="2026-12-05">5 December 2026</time></p>
     <p class="lede" style="margin-top:16px">Chasing unpaid invoices is one of the jobs owners put off the most. It's uncomfortable, it eats your evenings, and money sitting with customers makes everything else harder. Polite, automatic reminders fix most of it. Here's a simple way to set them up.</p>
 
     <h2>Why reminders work</h2>
@@ -2323,6 +2323,142 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 
     <div class="teaser">
       <div><h3>Want AI set up safely in your business?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at the tools you use and tell you honestly what would help, including which plan makes sense.</p></div>
+      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+    </div>
+  </article>
+</section>
+</main>
+
+<main class="page" id="email-templates" hidden>
+<section style="padding-top:clamp(44px,6vw,72px)">
+  <article class="wrap legal guide">
+    <a class="back" href="#learn">← All tips and guides</a>
+    <p class="kicker">Quick tip · Email</p>
+    <h1 class="h2" style="margin-top:12px">Save your top 5 answers as email templates</h1>
+    <p class="tip-meta">Published <time datetime="2026-12-01">1 December 2026</time></p>
+    <p class="lede" style="margin-top:16px">Most shops answer the same handful of questions every week. Write each answer once, save it as a template, and next time it's one click instead of ten minutes.</p>
+    <h2>The five worth saving first</h2>
+    <ol>
+      <li><b>Opening hours and where to find us,</b> with parking or public transport if it helps.</li>
+      <li><b>Do you do special orders?</b> What you can order in, how long it takes and whether you need a deposit.</li>
+      <li><b>Delivery and pick-up,</b> including costs and how long it takes.</li>
+      <li><b>Returns and exchanges,</b> in line with your returns policy.</li>
+      <li><b>How to pay or book,</b> with a link to your booking page or shop.</li>
+    </ol>
+
+    <h2>How to set it up in Gmail</h2>
+    <ol>
+      <li>Open Settings (the cog), choose <b>See all settings</b>, then the <b>Advanced</b> tab.</li>
+      <li>Next to Templates, choose <b>Enable</b>, then <b>Save changes</b>.</li>
+      <li>Write your answer in a new email. Click the three dots at the bottom, then <b>Templates</b>, <b>Save draft as template</b> and <b>Save as new template</b>.</li>
+      <li>To use it, start a reply, click the three dots, then <b>Templates</b> and pick the one you want.</li>
+    </ol>
+
+    <h2>How to set it up in Outlook</h2>
+    <p>In Outlook on the web and the new Outlook, start a new email and open <b>My Templates</b> from the toolbar (it may sit under Apps or the three dots, depending on your version). Choose <b>+ Template</b>, give it a title, paste your answer and save. Next time, open My Templates and click the one you want.</p>
+
+    <h2>Make each one sound like you</h2>
+    <ul>
+      <li>Start with a friendly line and their name.</li>
+      <li>Answer in two or three sentences.</li>
+      <li>End with a link to book, buy or visit.</li>
+      <li>Read it out loud once. If it doesn't sound like you, change it.</li>
+    </ul>
+
+    <h2>Where AI can help</h2>
+    <p>ChatGPT or Claude can tidy up the wording of your templates in a few seconds. Paste in your rough answer and ask it to make it friendly and short. Leave out customers' names and details when you do. See our tip on <a href="#ai-business-plans">keeping business information safe in AI tools</a>.</p>
+
+    <figure class="tip-shot">
+      <img src="/img/tip-email-templates.jpg" alt="One-page summary: save your top 5 answers as email templates (opening hours, special orders, delivery and pick-up, returns, how to pay or book), how to make each one sound like you, and where to find templates in Gmail and Outlook." width="1080" height="1350" loading="lazy" decoding="async">
+      <figcaption>Save or share this one-page summary. <a href="/img/tip-email-templates.jpg" download>Download the image</a></figcaption>
+    </figure>
+
+    <div class="teaser">
+      <div><h3>Want this set up for you?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at your week together and tell you honestly what would help.</p></div>
+      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+    </div>
+  </article>
+</section>
+</main>
+
+<main class="page" id="batch-facebook-posts" hidden>
+<section style="padding-top:clamp(44px,6vw,72px)">
+  <article class="wrap legal guide">
+    <a class="back" href="#learn">← All tips and guides</a>
+    <p class="kicker">Quick tip · Social media</p>
+    <h1 class="h2" style="margin-top:12px">Batch a week of Facebook posts in one 30-minute sitting</h1>
+    <p class="tip-meta">Published <time datetime="2026-12-03">3 December 2026</time></p>
+    <p class="lede" style="margin-top:16px">Posting a little every day is hard when you're busy serving customers. Doing the whole week in one sitting is quicker, and your page stays active even on your busiest days.</p>
+    <h2>How to do it</h2>
+    <ol>
+      <li><b>Pick one quiet half hour each week,</b> such as Monday morning before you open.</li>
+      <li><b>Write the week's posts in one go.</b> Three or four posts is plenty for most shops.</li>
+      <li><b>Schedule them in Meta Business Suite,</b> then get on with the shop.</li>
+    </ol>
+
+    <h2>Easy post ideas for a shop</h2>
+    <ul>
+      <li>New stock that's just come in, with a clear photo</li>
+      <li>A question a customer asked this week, and the answer</li>
+      <li>Behind the scenes: unpacking, setting up a display, a staff favourite</li>
+      <li>Opening hours, events and specials, especially around holidays</li>
+    </ul>
+
+    <h2>How to schedule in Meta Business Suite</h2>
+    <ol>
+      <li>Open Meta Business Suite and choose <b>Create post</b>.</li>
+      <li>Choose where it goes. If your Instagram account is linked, you can post to both at once.</li>
+      <li>Add your words and photo, then choose <b>Schedule</b> instead of Publish now and pick the day and time.</li>
+      <li>Check the <b>Planner</b> to see the week laid out.</li>
+    </ol>
+
+    <h2>Where AI can help</h2>
+    <p>Stuck for words? Give ChatGPT or Claude a list of this week's new stock and ask for four short, friendly posts. Then change anything that doesn't sound like you before you schedule them. Nothing should go out that you haven't read.</p>
+
+    <figure class="tip-shot">
+      <img src="/img/tip-batch-facebook-posts.jpg" alt="One-page summary: batch a week of Facebook posts in one 30-minute sitting. Pick a quiet half hour, write the week in one go, schedule in Meta Business Suite. Easy post ideas for a shop." width="1080" height="1350" loading="lazy" decoding="async">
+      <figcaption>Save or share this one-page summary. <a href="/img/tip-batch-facebook-posts.jpg" download>Download the image</a></figcaption>
+    </figure>
+
+    <div class="teaser">
+      <div><h3>Want this set up for you?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at your week together and tell you honestly what would help.</p></div>
+      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+    </div>
+  </article>
+</section>
+</main>
+
+<main class="page" id="christmas-pickup-reminders" hidden>
+<section style="padding-top:clamp(44px,6vw,72px)">
+  <article class="wrap legal guide">
+    <a class="back" href="#learn">← All tips and guides</a>
+    <p class="kicker">Quick tip · Christmas</p>
+    <h1 class="h2" style="margin-top:12px">Christmas order and lay-by pick-up reminders</h1>
+    <p class="tip-meta">Published <time datetime="2026-12-05">5 December 2026</time></p>
+    <p class="lede" style="margin-top:16px">December is when special orders and lay-bys pile up, and the ones that don't get collected cause the most stress. Three small habits keep the busiest weeks calm.</p>
+    <h2>Three habits</h2>
+    <ol>
+      <li><b>One list for every order and lay-by.</b> Name, phone number, what it is, what's been paid and the pick-up date. A notebook works. A shared spreadsheet is better if more than one person serves.</li>
+      <li><b>A "your order is ready" text template.</b> Save it on your phone or in your messaging app, so telling a customer takes seconds.</li>
+      <li><b>A Monday check on what hasn't been collected.</b> Go through the list and send a friendly reminder with your holiday hours.</li>
+    </ol>
+
+    <div class="eg-box"><small>Example text</small><p>"Hi Sarah, good news: your order is ready to pick up. We're open 9 to 5 until Christmas Eve. See you soon, Julie."</p></div>
+    <div class="eg-box"><small>Friendly reminder</small><p>"Hi Sarah, just a reminder your order is still waiting for you. We close at 2 pm on Christmas Eve and reopen on 5 January. Reply if you'd like us to hold it until then. Thanks, Julie."</p></div>
+
+    <h2>A note on lay-bys</h2>
+    <p>Under the Australian Consumer Law, lay-by agreements must be in writing, and customers can cancel before they collect the goods. Your state's fair trading office explains the rules, including what you can charge if a lay-by is cancelled. See the <a href="https://www.qld.gov.au/community/fair-trading/selling-your-products-and-services/sales-practices/rules-for-lay-bys" target="_blank" rel="noopener">Queensland rules for lay-bys</a> as an example.</p>
+
+    <h2>Where it's worth automating</h2>
+    <p>If you take a lot of orders, the "ready" text and the Monday reminder can be sent automatically from your order list or shop system, so nothing slips through in the rush.</p>
+
+    <figure class="tip-shot">
+      <img src="/img/tip-christmas-pickups.jpg" alt="One-page summary: three habits for Christmas orders and lay-bys. One list for every order, a your-order-is-ready text template, and a Monday check on what has not been collected. Includes an example text." width="1080" height="1350" loading="lazy" decoding="async">
+      <figcaption>Save or share this one-page summary. <a href="/img/tip-christmas-pickups.jpg" download>Download the image</a></figcaption>
+    </figure>
+
+    <div class="teaser">
+      <div><h3>Want this set up for you?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at your week together and tell you honestly what would help.</p></div>
       <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
     </div>
   </article>
@@ -2520,7 +2656,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     const navGo = document.querySelector('.nav-cta');
     if (navGo) { const tc = page.id === 'home'; navGo.href = tc ? '#tech-check' : '#zoom-chat'; navGo.querySelector('.nav-cta-label').innerHTML = '<span class="nav-cta-book">Book a free </span><span class="nav-cta-free">Free </span>Shop <br class="nav-cta-break">Tech Check'; }
     document.querySelectorAll('.nav-links a').forEach(a => { if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const T = {'not-found':'Page not found | Second Wind Integration', home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', learn:'AI tips and guides | Second Wind Integration', 'ai-business-plans':'Is ChatGPT or Claude safe for business information? | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
+    const T = {'not-found':'Page not found | Second Wind Integration', home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', learn:'AI tips and guides | Second Wind Integration', 'ai-business-plans':'Is ChatGPT or Claude safe for business information? | Second Wind Integration', 'email-templates':'Save your top 5 answers as email templates | Second Wind Integration', 'batch-facebook-posts':'Batch a week of Facebook posts in 30 minutes | Second Wind Integration', 'christmas-pickup-reminders':'Christmas order and lay-by pick-up reminders | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
     if (T[page.id]) document.title = T[page.id];
     if (live) {
       if (location.pathname === '/' && h && page.id !== 'home') history.replaceState(null, '', pathOf(page) + (target && target !== page ? '#' + target.id : ''));

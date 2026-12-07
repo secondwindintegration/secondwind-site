@@ -1117,12 +1117,59 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 .guide .eg-box p { color: var(--ink); margin: 0; }
 .guide .eg-box small { display: block; color: var(--ink-2); font-size: 14px; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .guide .teaser { margin-top: 48px; }
+.guide .teaser { grid-template-columns: 1fr; } /* text above the buttons: side by side squashed the text into one word per line */
+.guide ul + p, .guide ol + p, .guide .cmp-wrap + p { margin-top: 16px; }
 .guide-list { display: grid; gap: 16px; margin-top: 28px; }
 @media (min-width: 760px) { .guide-list { grid-template-columns: 1fr 1fr; } }
 .guide-list a { display: block; padding: 24px 26px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; }
 .guide-list a b { display: block; font-size: 20px; font-weight: 600; }
 .guide-list a span { display: block; color: var(--ink-2); margin-top: 6px; font-size: 16px; }
 @media (hover: hover) { .guide-list a:hover { border-color: var(--accent); } }
+/* Learn hub and AI tips (2026-12) */
+.learn h2 { margin-top: 48px; }
+.tip-list { display: grid; gap: 16px; margin-top: 20px; }
+.tip-card { display: block; padding: 26px 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; }
+.tip-card b { display: block; font-size: clamp(21px, 2.2vw, 24px); font-weight: 600; line-height: 1.3; margin-top: 8px; }
+.tip-card > span:last-child { display: block; color: var(--ink-2); margin-top: 8px; font-size: 17px; }
+.tip-tag { display: block; font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.tip-tag i { font-style: normal; color: var(--ink-2); }
+.tip-tag time { color: var(--ink-2); font-weight: 500; }
+@media (hover: hover) { .tip-card:hover { border-color: var(--accent); } }
+.learn .guide-list { margin-top: 20px; }
+.quick-tips { margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.quick-tips details { padding: 0 24px; border-top: 0; border-bottom: 1px solid var(--line); }
+.quick-tips details:last-child { border-bottom: 0; }
+.quick-tips summary { padding: 20px 44px 20px 0; font-family: inherit; font-weight: 600; font-size: 18px; color: var(--ink); }
+.quick-tips summary::after { top: 12px; }
+.quick-tips details p { margin: 0; padding: 0 0 12px; }
+.quick-tips details ol { margin-bottom: 20px; }
+.tip-meta { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+.guide .eg-box ul { margin: 0; }
+.guide .eg-box li { color: var(--ink); }
+.cmp-wrap { margin-top: 16px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); }
+.cmp { width: 100%; border-collapse: collapse; font-size: 17px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 16px 18px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.cmp thead th { font-weight: 600; background: var(--bg-2); }
+.cmp tbody th { font-weight: 600; color: var(--ink-2); width: 28%; }
+.cmp .biz { background: var(--accent-soft); }
+.cmp thead th.biz { color: var(--accent); }
+.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .cmp thead { display: none; }
+  .cmp tr { display: block; border-bottom: 1px solid var(--line); }
+  .cmp tbody tr:last-child { border-bottom: 0; }
+  .cmp tbody th { display: block; width: auto; padding: 14px 16px 6px; border: 0; color: var(--ink); }
+  .cmp td { display: block; padding: 10px 16px; border: 0; }
+  .cmp td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 2px; }
+  .cmp td.biz::before { color: var(--accent); }
+  .cmp td:last-child { padding-bottom: 16px; }
+}
+.tip-shot { margin: 40px 0 0; }
+.tip-shot img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow-2); }
+.tip-shot figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+.sources { font-size: 16px; }
+.tip-note { margin-top: 20px; font-size: 15px; }
 </style>
 
 </head>
@@ -1140,6 +1187,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
       <a href="#prices">Pricing</a>
       <a href="#projects">Past projects</a>
       <a href="#about">About</a>
+      <a href="#learn">Learn</a>
       <a href="#contact">Contact</a>
       <a class="menu-call" href="#zoom-chat">Book a free Shop Tech Check</a>
       <a class="menu-call" href="tel:0417813548">Call Jake: 0417 813 548</a>
@@ -2013,17 +2061,50 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 </section>
 </main>
 
-<main class="page" id="guides" hidden>
+<main class="page" id="learn" hidden>
 <section style="padding-top:clamp(44px,6vw,72px)">
-  <div class="wrap legal guide">
-    <p class="kicker">Guides</p>
-    <h1 class="h2" style="margin-top:12px">Free guides for busy owners</h1>
-    <p class="lede" style="margin-top:16px">Practical steps you can take yourself, and how to tell when it's worth getting help.</p>
+  <div class="wrap legal guide learn">
+    <p class="kicker">Learn</p>
+    <h1 class="h2" style="margin-top:12px">AI tips and guides for busy owners</h1>
+    <p class="lede" style="margin-top:16px">Short, practical tips on using AI and simple systems in your business. Things you can try yourself this week, and how to tell when it's worth getting help.</p>
+
+    <!-- To add a tip: copy one <a class="tip-card"> below (newest first) and link it to the new page.
+         A new page also needs: a <main class="page" id="..."> copied from #ai-business-plans,
+         its title in tools/build_pages.py PAGES and in the router's T map, a line in .gitignore and sitemap.xml. -->
+    <h2>AI tips</h2>
+    <div class="tip-list">
+      <a class="tip-card" href="#ai-business-plans">
+        <span class="tip-tag">AI security and data <i aria-hidden="true">·</i> <time datetime="2026-12-08">8 Dec 2026</time></span>
+        <b>Is it safe to put your business information into ChatGPT or Claude?</b>
+        <span>Personal plans vs business plans, what each one does with your chats, and how to turn off training.</span>
+      </a>
+    </div>
+
+    <h2>Guides</h2>
     <div class="guide-list">
       <a href="#missed-call-text-back"><b>Missed calls</b><span>How to stop losing customers when you can't pick up.</span></a>
       <a href="#invoice-reminders"><b>Invoice reminders</b><span>Get paid on time without the awkward chasing.</span></a>
     </div>
-    <p style="margin-top:28px">Prefer something to print? <a href="/free-ai-guide.pdf" target="_blank" rel="noopener">Get our free AI guide (PDF)</a>.</p>
+
+    <h2>Quick tips</h2>
+    <div class="quick-tips">
+      <details>
+        <summary>Save your top 5 answers as email templates</summary>
+        <p>Use Templates in Gmail or My Templates in Outlook. Write each answer once, then reuse it in a click.</p>
+        <ol><li>Opening hours and where to find us</li><li>Do you do special orders?</li><li>Delivery and pick-up</li><li>Returns and exchanges</li><li>How to pay or book</li></ol>
+      </details>
+      <details>
+        <summary>Batch a week of Facebook posts in one 30-minute sitting</summary>
+        <p>Schedule them in Meta Business Suite, then get on with the shop.</p>
+        <ol><li>Pick one quiet half hour</li><li>Write the week's posts in one go</li><li>Schedule them in Meta Business Suite</li></ol>
+      </details>
+      <details>
+        <summary>Christmas order and lay-by pick-up reminders</summary>
+        <p>Three small habits keep the week calm.</p>
+        <ol><li>One list for every order and lay-by</li><li>A "your order is ready" text template</li><li>A Monday check on what hasn't been collected</li></ol>
+      </details>
+    </div>
+    <p style="margin-top:32px">Prefer something to print? <a href="/free-ai-guide.pdf" target="_blank" rel="noopener">Get our free AI guide (PDF)</a>.</p>
   </div>
 </section>
 </main>
@@ -2031,7 +2112,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 <main class="page" id="missed-call-text-back" hidden>
 <section style="padding-top:clamp(44px,6vw,72px)">
   <article class="wrap legal guide">
-    <a class="back" href="#guides">← All guides</a>
+    <a class="back" href="#learn">← All tips and guides</a>
     <p class="kicker">Guide</p>
     <h1 class="h2" style="margin-top:12px">Missed calls: how to stop losing customers when you can't pick up</h1>
     <p class="lede" style="margin-top:16px">You're serving a customer, up a ladder or driving between jobs, and the phone rings out. Plenty of callers won't leave a voicemail. They just ring the next business on the list. Here's how to catch those callers, including what you can do yourself today.</p>
@@ -2089,7 +2170,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 <main class="page" id="invoice-reminders" hidden>
 <section style="padding-top:clamp(44px,6vw,72px)">
   <article class="wrap legal guide">
-    <a class="back" href="#guides">← All guides</a>
+    <a class="back" href="#learn">← All tips and guides</a>
     <p class="kicker">Guide</p>
     <h1 class="h2" style="margin-top:12px">Invoice reminders: get paid on time without the awkward chasing</h1>
     <p class="lede" style="margin-top:16px">Chasing unpaid invoices is one of the jobs owners put off the most. It's uncomfortable, it eats your evenings, and money sitting with customers makes everything else harder. Polite, automatic reminders fix most of it. Here's a simple way to set them up.</p>
@@ -2144,6 +2225,96 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 </section>
 </main>
 
+<main class="page" id="ai-business-plans" hidden>
+<section style="padding-top:clamp(44px,6vw,72px)">
+  <article class="wrap legal guide">
+    <a class="back" href="#learn">← All tips and guides</a>
+    <p class="kicker">AI tip · Security and data</p>
+    <h1 class="h2" style="margin-top:12px">Is it safe to put your business information into ChatGPT or Claude?</h1>
+    <p class="tip-meta">Checked against OpenAI's and Anthropic's own pages on <time datetime="2026-12-08">8 December 2026</time></p>
+    <p class="lede" style="margin-top:16px">Plenty of owners already use ChatGPT or Claude to write emails, price lists and posts. The question we get asked most is: "What happens to what I type in?" The short answer is that it depends on which plan you're on.</p>
+
+    <div class="eg-box"><small>In short</small>
+      <ul>
+        <li>On a <b>personal plan</b> (free or paid), your chats can be used to train the AI unless you turn that off.</li>
+        <li>On a <b>business plan</b>, your chats aren't used for training by default, and someone in your business controls who has access.</li>
+        <li>On <b>any plan</b>, leave out customers' private details unless the AI really needs them.</li>
+      </ul>
+    </div>
+
+    <h2>Personal plans vs business plans</h2>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="sr-only">Compare</span></th><th scope="col">Personal plans</th><th scope="col" class="biz">Business plans</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Which plans</th><td data-label="Personal plans">ChatGPT Free, Plus and Pro<br>Claude Free, Pro and Max</td><td class="biz" data-label="Business plans">ChatGPT Business and Enterprise<br>Claude Team and Enterprise</td></tr>
+          <tr><th scope="row">Chats used to train the AI?</th><td data-label="Personal plans">Can be, depending on your settings</td><td class="biz" data-label="Business plans"><b>No</b>, not by default</td></tr>
+          <tr><th scope="row">Who's in control?</th><td data-label="Personal plans">Just you, on your own account</td><td class="biz" data-label="Business plans">An admin in your business manages who has access</td></tr>
+          <tr><th scope="row">Signing in</th><td data-label="Personal plans">Your own email and password</td><td class="biz" data-label="Business plans">Can sign in through your company account (single sign-on)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What a business plan gives you</h2>
+    <ul>
+      <li><b>Your chats aren't used to train the AI, by default.</b> OpenAI says: "By default, we do not use your business data for training our models." Anthropic's business terms say it "may not train models on Customer Content".</li>
+      <li><b>Control over who has access.</b> An admin adds and removes staff, and chooses which other apps (like Gmail or Google Drive) the AI can connect to. When someone leaves, you switch off their access in one place.</li>
+      <li><b>Sign in through your company account.</b> Single sign-on (SSO) is included with ChatGPT Business and Claude Team, so staff use their work login rather than a separate password.</li>
+      <li><b>You own what goes in and what comes out.</b> Both companies' business terms say so, where the law allows.</li>
+      <li><b>Encryption.</b> Both companies encrypt your data while it's being sent and while it's stored.</li>
+    </ul>
+    <p>The last two points also apply on personal plans. The real differences are training and control.</p>
+
+    <h2>Already on a personal plan? Turn off training</h2>
+    <ol>
+      <li><b>ChatGPT:</b> click your profile icon, go to Settings, then Data controls, and turn off "Improve the model for everyone".</li>
+      <li><b>Claude:</b> go to Settings, then Privacy, and turn off the setting that lets your chats be used to improve Claude.</li>
+    </ol>
+    <p>This applies to new chats from then on. Anthropic notes that chats already used in training can't be taken back out. For a one-off private question, ChatGPT's Temporary Chat and Claude's incognito chat aren't used for training either.</p>
+
+    <h2>Careful with thumbs up and thumbs down</h2>
+    <p>Rating an answer sends feedback to the company, and it can include the whole chat. Anthropic says it keeps a rated conversation for up to 5 years and may use feedback to train its models, even if you've turned training off. Our advice: don't rate chats that contain private business or customer information.</p>
+
+    <h2>What not to type in, whatever your plan</h2>
+    <p>Australia's privacy regulator, the OAIC, recommends that businesses don't enter personal information, especially sensitive information, into publicly available AI tools. In practice, leave out:</p>
+    <ul>
+      <li>Customer names alongside their phone numbers, emails or addresses</li>
+      <li>Bank details, card numbers and Tax File Numbers</li>
+      <li>Health information and staff records</li>
+      <li>Passwords and logins</li>
+    </ul>
+    <p>Swap names for "Customer A" and leave out anything the AI doesn't need to do the job. A business plan lowers the risk, but it doesn't remove it.</p>
+
+    <h2>Which should a small business choose?</h2>
+    <p><b>Our view:</b> if it's just you, and you mostly write posts and emails without customer details, a personal plan with training turned off is often enough. If staff use it too, or you'll be working with customer or financial information, a business plan is worth it for the admin control alone. Plans and prices change often, so check each company's current pricing page before you sign up.</p>
+
+    <figure class="tip-shot">
+      <img src="/img/tip-ai-business-plans.jpg" alt="One-page summary: business plans (ChatGPT Business and Enterprise, Claude Team and Enterprise) are not used to train AI by default, you own your inputs and outputs, admins control access and connected apps, data is encrypted, and staff sign in through the company account. Personal plans can be used for training depending on your settings. How to turn training off in ChatGPT and Claude." width="1080" height="1350" loading="lazy" decoding="async">
+      <figcaption>Save or share this one-page summary. <a href="/img/tip-ai-business-plans.jpg" download>Download the image</a></figcaption>
+    </figure>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li><a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">OpenAI: Enterprise privacy</a> (business data, ownership, encryption, admin controls)</li>
+      <li><a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener">OpenAI: Data controls FAQ</a> (turning off training, Temporary Chat)</li>
+      <li><a href="https://help.openai.com/en/articles/11489188-sso-overview-and-setup" target="_blank" rel="noopener">OpenAI: Single sign-on for ChatGPT Business</a></li>
+      <li><a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Anthropic: Commercial terms of service</a> (no training on customer content, ownership)</li>
+      <li><a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" target="_blank" rel="noopener">Anthropic: Updates to consumer terms</a> (which plans the training setting covers)</li>
+      <li><a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" target="_blank" rel="noopener">Anthropic: How to change your model improvement setting</a></li>
+      <li><a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank" rel="noopener">Anthropic: Is my data used for model training?</a> (feedback, incognito chats)</li>
+      <li><a href="https://claude.com/get-claude-team-plan" target="_blank" rel="noopener">Anthropic: Claude Team plan</a> (SSO, admin controls)</li>
+      <li><a href="https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products" target="_blank" rel="noopener">OAIC: Guidance on privacy and the use of commercially available AI products</a></li>
+    </ul>
+    <p class="tip-note">General information only, not legal advice. Plans and settings change, so check each company's current terms for your situation.</p>
+
+    <div class="teaser">
+      <div><h3>Want AI set up safely in your business?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at the tools you use and tell you honestly what would help, including which plan makes sense.</p></div>
+      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+    </div>
+  </article>
+</section>
+</main>
+
 <div class="mbar" id="mbar" aria-label="Quick contact">
   <a class="btn btn-ghost" href="tel:0417813548">Ring Jake</a>
   <a class="btn btn-primary" id="mbar-go" href="#tech-check">Free Shop Tech Check</a>
@@ -2157,7 +2328,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
         <p style="margin-top:14px;max-width:36ch">We help independent Aussie shop owners get hours back every week, with helpers that answer customers and handle the admin. Everything in your name. Nothing goes out without your OK.</p><p style="margin-top:8px;max-width:36ch;font-size:15px">Helpers use AI to draft; you stay in control. We reply to every call and email by the next business day.</p><p style="margin-top:16px"><a class="btn btn-primary" href="#zoom-chat">Book a free Shop Tech Check</a></p><p class="cta-note">A 30-min Zoom call. You leave with a one-page report and 3 time-savers, whether you hire us or not.</p>
         <ul style="margin-top:14px"><li><a href="tel:0417813548">0417 813 548</a></li><li><a href="mailto:jake@secondwindintegration.com">jake@secondwindintegration.com</a></li></ul>
       </div>
-      <div><h4>Pages</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">What we do</a></li><li><a href="#prices">Pricing</a></li><li><a href="#projects">Past projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#guides">Guides</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#terms">Terms</a></li></ul></div>
+      <div><h4>Pages</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">What we do</a></li><li><a href="#prices">Pricing</a></li><li><a href="#projects">Past projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="#learn">Learn: AI tips</a></li><li><a href="#privacy">Privacy policy</a></li><li><a href="#terms">Terms</a></li></ul></div>
       <form class="news" id="news" name="newsletter" method="POST" data-netlify="true">
         <input type="hidden" name="form-name" value="newsletter">
         <h4>One practical tip a month</h4>
@@ -2307,7 +2478,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
   /* ---------- Pages ---------- */
   const pages = [...document.querySelectorAll('main.page')];
   const live = /^https?:$/.test(location.protocol) && !/claude\.(ai|site)|claudeusercontent|localhost/.test(location.hostname);
-  const ALIAS = { packages: 'prices', 'free-estimate': 'start', faq: 'faq', 'tech-check': 'home' };
+  const ALIAS = { packages: 'prices', 'free-estimate': 'start', faq: 'faq', 'tech-check': 'home', guides: 'learn' };
   // Netlify deploy previews (xxx--secondwindintegration.netlify.app): forms still send (marked as a test), but the Meta Pixel stays off
   const previewHost = /\.netlify\.app$/.test(location.hostname);
   const pathOf = page => page.id === 'home' ? '/' : '/' + page.id;
@@ -2335,7 +2506,7 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     const navGo = document.querySelector('.nav-cta');
     if (navGo) { const tc = page.id === 'home'; navGo.href = tc ? '#tech-check' : '#zoom-chat'; navGo.querySelector('.nav-cta-label').innerHTML = '<span class="nav-cta-book">Book a free </span><span class="nav-cta-free">Free </span>Shop <br class="nav-cta-break">Tech Check'; }
     document.querySelectorAll('.nav-links a').forEach(a => { if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const T = {'not-found':'Page not found | Second Wind Integration', home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', guides:'Free guides | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
+    const T = {'not-found':'Page not found | Second Wind Integration', home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', learn:'AI tips and guides | Second Wind Integration', 'ai-business-plans':'Is ChatGPT or Claude safe for business information? | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
     if (T[page.id]) document.title = T[page.id];
     if (live) {
       if (location.pathname === '/' && h && page.id !== 'home') history.replaceState(null, '', pathOf(page) + (target && target !== page ? '#' + target.id : ''));

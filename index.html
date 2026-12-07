@@ -1128,11 +1128,10 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 /* Learn hub and AI tips (2026-12) */
 .learn h2 { margin-top: 48px; }
 .tip-list { display: grid; gap: 16px; margin-top: 20px; }
-.tip-card { display: grid; grid-template-columns: clamp(92px, 18vw, 150px) 1fr; gap: clamp(16px, 2.6vw, 28px); align-items: center; padding: clamp(14px, 2vw, 20px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; }
+.tip-card { display: block; padding: 26px 28px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-decoration: none; }
 .tip-card b { display: block; font-size: clamp(21px, 2.2vw, 24px); font-weight: 600; line-height: 1.3; margin-top: 8px; }
-.tip-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; border: 1px solid var(--line); }
-.tip-card div > span:last-child { display: block; color: var(--ink-2); margin-top: 8px; font-size: 17px; }
-@media (max-width: 520px) { .tip-card b { font-size: 18px; } .tip-card div > span:last-child { font-size: 15px; margin-top: 6px; } .tip-tag { font-size: 13px; } }
+.tip-card > span:last-child { display: block; color: var(--ink-2); margin-top: 8px; font-size: 17px; }
+@media (max-width: 520px) { .tip-card { padding: 22px 22px; } }
 .tip-tag { display: block; font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
 .tip-tag i { font-style: normal; color: var(--ink-2); }
 .tip-tag time { color: var(--ink-2); font-weight: 500; }
@@ -2063,46 +2062,40 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
     <h1 class="h2" style="margin-top:12px">AI tips and guides for busy owners</h1>
     <p class="lede" style="margin-top:16px">Short, practical tips on using AI and simple systems in your business. Things you can try yourself this week, and how to tell when it's worth getting help.</p>
 
-    <!-- To add a tip: copy one <a class="tip-card"> below (newest first) and point it at the new page and its graphic.
+    <!-- To add a tip: copy one <a class="tip-card"> below (newest first) and point it at the new page.
          A new page also needs: a <main class="page" id="..."> copied from #email-templates, its title in
          tools/build_pages.py PAGES and in the router's T map, a line in .gitignore and sitemap.xml,
          and a 1080x1350 graphic in img/ (made from project files second-wind/learn-graphics/source). -->
     <div class="tip-list">
       <a class="tip-card" href="#ai-business-plans">
-        <img src="/img/tip-ai-business-plans.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-        <div><span class="tip-tag">AI security and data <i aria-hidden="true">·</i> <time datetime="2026-12-08">8 Dec 2026</time></span>
+        <span class="tip-tag">AI security and data <i aria-hidden="true">·</i> <time datetime="2026-12-08">8 Dec 2026</time></span>
         <b>Is it safe to put your business information into ChatGPT or Claude?</b>
-        <span>Personal plans vs business plans, what each one does with your chats, and how to turn off training.</span></div>
+        <span>Personal plans vs business plans, what each one does with your chats, and how to turn off training.</span>
       </a>
       <a class="tip-card" href="#christmas-pickup-reminders">
-        <img src="/img/tip-christmas-pickups.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-        <div><span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
+        <span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
         <b>Christmas order and lay-by pick-up reminders</b>
-        <span>Three small habits that keep the busiest weeks calm.</span></div>
+        <span>Three small habits that keep the busiest weeks calm.</span>
       </a>
       <a class="tip-card" href="#missed-call-text-back">
-        <img src="/img/tip-missed-calls.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-        <div><span class="tip-tag">Guide <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
+        <span class="tip-tag">Guide <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
         <b>Missed calls: how to stop losing customers when you can't pick up</b>
-        <span>What a good text back says, example texts, and what you can do yourself today.</span></div>
+        <span>What a good text back says, example texts, and what you can do yourself today.</span>
       </a>
       <a class="tip-card" href="#invoice-reminders">
-        <img src="/img/tip-invoice-reminders.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-        <div><span class="tip-tag">Guide <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
+        <span class="tip-tag">Guide <i aria-hidden="true">·</i> <time datetime="2026-12-05">5 Dec 2026</time></span>
         <b>Invoice reminders: get paid on time without the awkward chasing</b>
-        <span>A simple reminder schedule, wording you can copy, and the reminders already in Xero and MYOB.</span></div>
+        <span>A simple reminder schedule, wording you can copy, and the reminders already in Xero and MYOB.</span>
       </a>
       <a class="tip-card" href="#batch-facebook-posts">
-        <img src="/img/tip-batch-facebook-posts.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-        <div><span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-03">3 Dec 2026</time></span>
+        <span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-03">3 Dec 2026</time></span>
         <b>Batch a week of Facebook posts in one 30-minute sitting</b>
-        <span>Write the week in one go, schedule it, and get on with the shop.</span></div>
+        <span>Write the week in one go, schedule it, and get on with the shop.</span>
       </a>
       <a class="tip-card" href="#email-templates">
-        <img src="/img/tip-email-templates.jpg" alt="" width="1080" height="1350" loading="lazy" decoding="async">
-        <div><span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-01">1 Dec 2026</time></span>
+        <span class="tip-tag">Quick tip <i aria-hidden="true">·</i> <time datetime="2026-12-01">1 Dec 2026</time></span>
         <b>Save your top 5 answers as email templates</b>
-        <span>The five answers worth saving, and how to set templates up in Gmail and Outlook.</span></div>
+        <span>The five answers worth saving, and how to set templates up in Gmail and Outlook.</span>
       </a>
     </div>
 

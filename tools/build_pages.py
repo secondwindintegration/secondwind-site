@@ -30,6 +30,8 @@ PAGES = {
                           'A simple invoice reminder schedule, wording you can copy, and how to use the reminders already built into Xero and MYOB, so you get paid without the awkward chasing.'),
     'ai-business-plans': ('Is ChatGPT or Claude safe for business information? | Second Wind Integration',
                           "Personal vs business AI plans: whether ChatGPT and Claude use your chats for training, what business plans add, how to turn training off, and what never to type in."),
+    'ai-prompt-recipe': ('The 6-part AI prompt recipe | Second Wind Integration',
+                         'Why AI posts sound bland and how to fix it: the 6-part prompt recipe (task, context, persona, output, example, approach) with a shop example, a 40-second video and a recipe to save.'),
     'email-templates': ('Save your top 5 answers as email templates | Second Wind Integration',
                         'Answer the same customer questions in one click: the five email templates worth saving first, and how to set them up in Gmail and Outlook.'),
     'batch-facebook-posts': ('Batch a week of Facebook posts in 30 minutes | Second Wind Integration',

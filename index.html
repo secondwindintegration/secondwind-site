@@ -1162,6 +1162,10 @@ mark.hl { background: none; color: var(--accent); padding: 0; }
 .tip-shot { margin: 40px 0 0; }
 .tip-shot img { display: block; width: 100%; max-width: 480px; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow-2); }
 .tip-shot figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+.tip-shot-tall img { max-width: 360px; }
+.tip-vid { margin: 32px 0; }
+.tip-vid video { display: block; width: 100%; max-width: 360px; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #12302a; border: 1px solid var(--line); box-shadow: var(--shadow-2); }
+.tip-vid figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
 .sources { font-size: 16px; }
 .tip-note { margin-top: 20px; font-size: 15px; }
 
@@ -2130,6 +2134,11 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
          tools/build_pages.py PAGES and in the router's T map, a line in .gitignore and sitemap.xml,
          and a 1080x1350 graphic in img/ (made from project files second-wind/learn-graphics/source). -->
     <div class="tip-list">
+      <a class="tip-card" href="#ai-prompt-recipe">
+        <span class="tip-tag">AI tip <i aria-hidden="true">·</i> <time datetime="2026-12-20">20 Dec 2026</time></span>
+        <b>The 6-part prompt recipe: get better answers from ChatGPT or Claude</b>
+        <span>Why AI posts sound bland, the six lines that fix it, and a recipe you can save and reuse. With a 40-second video.</span>
+      </a>
       <a class="tip-card" href="#ai-business-plans">
         <span class="tip-tag">AI security and data <i aria-hidden="true">·</i> <time datetime="2026-12-08">8 Dec 2026</time></span>
         <b>Is it safe to put your business information into ChatGPT or Claude?</b>
@@ -2289,6 +2298,91 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
     <p>We set up invoice reminders in your Xero or MYOB, write the wording in your voice, and show you how to keep an eye on them. See <a href="#services">what we do</a>, or read our guide to <a href="#missed-call-text-back">missed calls</a>.</p>
     <div class="teaser">
       <div><h3>Want this set up for you?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at your week together and tell you honestly what would help.</p></div>
+      <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
+    </div>
+  </article>
+</section>
+</main>
+
+<main class="page" id="ai-prompt-recipe" hidden>
+<section style="padding-top:clamp(44px,6vw,72px)">
+  <article class="wrap legal guide">
+    <a class="back" href="#learn">← All tips and guides</a>
+    <p class="kicker">AI tip · Writing prompts</p>
+    <h1 class="h2" style="margin-top:12px">The 6-part prompt recipe: get better answers from ChatGPT or Claude</h1>
+    <p class="tip-meta">Published <time datetime="2026-12-20">20 December 2026</time></p>
+    <p class="lede" style="margin-top:16px">Ask AI to "write a post about our shirt" and you'll get something like "Check out our amazing shirt! Get yours today!" Which shirt? Why now? The AI isn't the problem. It just wasn't told enough. Brief it like you'd brief a new employee and the answers get a lot better.</p>
+
+    <figure class="tip-vid">
+      <video controls playsinline preload="metadata" poster="/img/ai-prompt-recipe-poster.jpg" width="720" height="1280" aria-label="Video: the 6-part AI prompt recipe, shown step by step with a shop example">
+        <source src="/video/ai-prompt-recipe.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="/video/ai-prompt-recipe.mp4">Download it here</a>.
+      </video>
+      <figcaption>The whole recipe in 40 seconds.</figcaption>
+    </figure>
+
+    <div class="eg-box"><small>In short</small>
+      <ul>
+        <li>A good prompt has up to six parts: <b>task, context, persona, output, example and approach</b>.</li>
+        <li>The first two are essential. Add the rest when you want the answer to sound more like you.</li>
+        <li>Always read the draft and check the facts before you post or send it.</li>
+      </ul>
+    </div>
+
+    <h2>The six parts</h2>
+    <p>Here's each part, with the line we used for a shop's Instagram caption in the video.</p>
+    <ol>
+      <li><b>Task: what should AI do?</b> <i>Essential.</i> Say what you want written and who it's for.<br>"Write an Instagram caption for my shop."</li>
+      <li><b>Context: what does it need to know?</b> <i>Essential.</i> Give it the facts it can't guess: the product, the price, the date, the reason.<br>"Our blue linen shirt is back in stock this Friday."</li>
+      <li><b>Persona: who should it sound like?</b> <i>Important.</i> Tell it whose voice to write in.<br>"Write as a friendly local shop owner."</li>
+      <li><b>Output: how should it look?</b> <i>Important.</i> Set the length, tone and format.<br>"Use two short sentences. End with a question."</li>
+      <li><b>Example: show the style you like.</b> <i>Optional.</i> Paste in a past post or a line you liked.<br>"Follow this example: 'It's back! Who's keen?'"</li>
+      <li><b>Approach: how should it work?</b> <i>Optional.</i> Tell it how to handle gaps, so it doesn't make things up.<br>"Check facts against my notes. Ask if unsure."</li>
+    </ol>
+
+    <h2>Before and after</h2>
+    <div class="eg-box"><small>Before: one line</small><p>Write a post about our shirt.</p></div>
+    <div class="eg-box"><small>The AI's reply</small><p>"Check out our amazing shirt! Get yours today!"</p></div>
+    <div class="eg-box"><small>After: the recipe</small><p>Write an Instagram caption for my shop. Our blue linen shirt is back in stock this Friday. Write as a friendly local shop owner. Use two short sentences. End with a question. Follow this example: "It's back! Who's keen?" Check facts against my notes. Ask if unsure.</p></div>
+    <div class="eg-box"><small>The AI's reply</small><p>"Our blue linen shirt is back this Friday! Would you wear yours with jeans or shorts?"</p></div>
+    <p>Same shirt, better caption. It names the product, gives a reason to come in, and asks customers something they'll want to answer.</p>
+
+    <h2>Save this recipe</h2>
+    <p>Copy this into a note on your phone or computer and fill in the brackets each time.</p>
+    <div class="eg-box"><small>Prompt recipe</small>
+      <ol>
+        <li>Write [what] for [who].</li>
+        <li>Use [key facts or notes].</li>
+        <li>Write as [role].</li>
+        <li>Use [length, tone, format].</li>
+        <li>Match the style of [sample].</li>
+        <li>Ask if a key fact is missing.</li>
+      </ol>
+    </div>
+    <p>Start with the first two lines. Add the rest as you need them.</p>
+
+    <h2>It works for more than social posts</h2>
+    <ul>
+      <li><b>Replying to a customer:</b> "Write a reply to a customer asking if we deliver to their suburb. We deliver within 30 km for $10, usually in two days. Write as a helpful shop owner. Keep it to three sentences. Ask if a key fact is missing."</li>
+      <li><b>A quote follow-up for a tradie:</b> "Write a short follow-up text to a customer I quoted for a bathroom repaint last week. The quote is valid for 30 days. Write as a friendly local painter. Two sentences, no pressure."</li>
+      <li><b>A salon reminder:</b> "Write a text reminding regular clients that we're closed from 24 December to 2 January and that January bookings are open. Write as a warm salon owner. Under 40 words."</li>
+    </ul>
+    <p>Swap in your own details. The more real facts you give it, the less it has to guess.</p>
+
+    <h2>Three habits that keep you safe</h2>
+    <ul>
+      <li><b>Read every draft before it goes out.</b> AI can get facts wrong and sound sure about it. You're the one who knows your prices, dates and stock.</li>
+      <li><b>Leave out private details.</b> Use "Customer A" instead of names, phone numbers or addresses. See our tip on <a href="#ai-business-plans">keeping business information safe in AI tools</a>.</li>
+      <li><b>Keep your best prompts.</b> When a prompt works well, save it. Next week it's a copy, paste and a few changes.</li>
+    </ul>
+
+    <figure class="tip-shot tip-shot-tall">
+      <img src="/img/tip-ai-prompt-recipe.jpg" alt="Save this AI prompt. 1 Task: Write [what] for [who]. 2 Context: Use [key facts or notes]. Both essential. 3 Persona: Write as [role]. 4 Output: Use [length, tone, format]. Both important. 5 Example: Match the style of [sample]. 6 Approach: Ask if a key fact is missing. Both optional. Start with the first two. Add the rest as needed." width="1080" height="1920" loading="lazy" decoding="async">
+      <figcaption>Save this recipe to your phone. <a href="/img/tip-ai-prompt-recipe.jpg" download>Download the image</a></figcaption>
+    </figure>
+
+    <div class="teaser">
+      <div><h3>Want AI doing the writing jobs in your business?</h3><p>Book a free Shop Tech Check, a 30-min Zoom call. We'll look at the jobs eating your week and show you where AI could take them off your plate.</p></div>
       <div class="tease-btns"><a class="btn btn-primary btn-lg" href="#zoom-chat">Book a free Shop Tech Check</a><a class="btn btn-ghost" href="tel:0417813548">Ring Jake: 0417 813 548</a></div>
     </div>
   </article>
@@ -2712,7 +2806,7 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
     const navGo = document.querySelector('.nav-cta');
     if (navGo) { const tc = page.id === 'home'; navGo.href = tc ? '#tech-check' : '#zoom-chat'; navGo.querySelector('.nav-cta-label').innerHTML = '<span class="nav-cta-book">Book a free </span><span class="nav-cta-free">Free </span>Shop <br class="nav-cta-break">Tech Check'; }
     document.querySelectorAll('.nav-links a').forEach(a => { if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    const T = {'not-found':'Page not found | Second Wind Integration', home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', learn:'AI tips and guides | Second Wind Integration', 'ai-business-plans':'Is ChatGPT or Claude safe for business information? | Second Wind Integration', 'email-templates':'Save your top 5 answers as email templates | Second Wind Integration', 'batch-facebook-posts':'Batch a week of Facebook posts in 30 minutes | Second Wind Integration', 'christmas-pickup-reminders':'Christmas order and lay-by pick-up reminders | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
+    const T = {'not-found':'Page not found | Second Wind Integration', home:'Second Wind Integration | Get hours back every week in your shop', services:'What we do | Second Wind Integration', prices:'How pricing works | Second Wind Integration', projects:'Past projects | Second Wind Integration', about:'About Jake | Second Wind Integration', contact:'Contact Jake | Second Wind Integration', privacy:'Privacy policy | Second Wind Integration', terms:'Terms of service | Second Wind Integration', learn:'AI tips and guides | Second Wind Integration', 'ai-business-plans':'Is ChatGPT or Claude safe for business information? | Second Wind Integration', 'ai-prompt-recipe':'The 6-part AI prompt recipe | Second Wind Integration', 'email-templates':'Save your top 5 answers as email templates | Second Wind Integration', 'batch-facebook-posts':'Batch a week of Facebook posts in 30 minutes | Second Wind Integration', 'christmas-pickup-reminders':'Christmas order and lay-by pick-up reminders | Second Wind Integration', 'missed-call-text-back':'Missed calls: stop losing customers | Second Wind Integration', 'invoice-reminders':'Invoice reminders: get paid on time | Second Wind Integration', start:'Less paperwork after closing time | Second Wind Integration'};
     if (T[page.id]) document.title = T[page.id];
     if (live) {
       if (location.pathname === '/' && h && page.id !== 'home') history.replaceState(null, '', pathOf(page) + (target && target !== page ? '#' + target.id : ''));

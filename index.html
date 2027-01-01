@@ -1216,6 +1216,50 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
   .btn .bp-fill, .btn.el-arrow.bp-busy::after, .btn.el-arrow.bp-done::after, .sk-wait, img.sk-fade, .pill-ind, .svc article.svc-in, .nav-links, .nav-links a { animation: none !important; transition: none !important; }
   .nav-links, .nav-links.open { clip-path: none; }
 }
+/* ==== Monochrome 2027-01 (mock-up, after apple.com): anything you can't click is black, white or grey. Colour (--link) only marks things you can click or tap. ==== */
+:root {
+  --link: #0e6b5c; --link-soft: #e8f1ee;   /* brand teal, for clickable things only */
+  --mono: #1d1d1f;
+  --bg: #ffffff; --bg-2: #f5f5f7; --surface: #ffffff;
+  --ink: #1d1d1f; --ink-2: #6e6e73; --line: #d2d2d7;
+  --accent: var(--mono); --accent-ink: #ffffff; --accent-soft: #f5f5f7;
+  --panel: #000000; --panel-ink: #f5f5f7; --panel-dim: #86868b; --panel-hi: #ffffff;
+  --sky: #6e6e73; --warm: #c7c7cc; --hl: #e8e8ed;
+}
+/* Clickable things pick up the colour. Setting --accent on the element itself recolours every existing rule for it. */
+a, button, .btn, summary, input, select, textarea, .skip-link, :focus-visible {
+  --accent: var(--link); --accent-soft: var(--link-soft);
+}
+/* ...but anything sitting inside a clickable card stays grey, and so does the logo */
+.tip-card *, .guide-list a *, .el-shot *, .brand, .brand * { --accent: var(--mono); --accent-soft: #f5f5f7; }
+/* Top menu stays quiet, like Apple's: grey text, black for the page you're on. The menu's button keeps the colour. */
+.nav-links a:not(.menu-call):not(.nav-cta) { --accent: var(--ink); }
+.nav-links a[aria-current="page"] { color: var(--ink); }
+/* Links in running text */
+main a:not(.btn):not(.brand):not(.tip-card):not(.el-shot) { color: var(--link); }
+.el-links a { color: var(--link); }
+summary:hover { color: var(--link); }
+/* Dark panel: plain black, no coloured glow */
+.el-window::before { background: none; }
+.btn-glass.el-arrow { --el-fill: var(--link); }
+input[type=range] { background: linear-gradient(var(--link), var(--link)) 0/var(--p, 50%) 100% no-repeat, #d2d2d7; }
+.pill-ind { background: var(--link); box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--link) 50%, transparent); }
+/* Demo screens and status dots: greys instead of amber, green and red */
+.real-top .dot, .msg-out .dot { background: #c7c7cc; }
+.real-card.done .real-top .dot, .msg-card.sent .msg-out .dot { background: #1d1d1f; }
+.real-card.done .post-actions span.ok, .msg-card.sent .post-actions span.ok, .b .acts .ok.done { background: #1d1d1f; border-color: #1d1d1f; color: #fff; }
+.b .acts .ok { --accent: var(--mono); }
+.sys.red { color: #1d1d1f; border-color: #d2d2d7; }
+.sys.green { color: #6e6e73; border-color: #d2d2d7; }
+.inv .st { background: #e8e8ed; color: #1d1d1f; }
+.inv .st.paid { background: #f5f5f7; color: #6e6e73; }
+.photo-tile { background: linear-gradient(135deg, #8e8e93, #aeaeb2 40%, #636366); }
+mark.hl { background-image: linear-gradient(transparent 58%, #e8e8ed 58%, #e8e8ed 90%, transparent 90%); }
+.about-video video, .el-wide, .el-wide video, .el-phone, .el-phone video { background: #000; }
+.about-video video { box-shadow: 0 18px 40px rgba(0,0,0,.14); }
+/* Accordion plus signs and the button on the black panel are clickable, so they take the colour */
+.el-list summary::after, summary::after { color: var(--link); }
+.btn-glass, .btn-glass:hover { background: var(--link); border-color: transparent; color: #fff; }
 </style>
 
 </head>

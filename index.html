@@ -1216,6 +1216,66 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
   .btn .bp-fill, .btn.el-arrow.bp-busy::after, .btn.el-arrow.bp-done::after, .sk-wait, img.sk-fade, .pill-ind, .svc article.svc-in, .nav-links, .nav-links a { animation: none !important; transition: none !important; }
   .nav-links, .nav-links.open { clip-path: none; }
 }
+/* ==== Polish 2027-01: green stays. Soft sage bands give the page rhythm, green links look tappable, tighter gaps, dark green footer ==== */
+:root { --band: #f0f5f2; }
+section { padding-block: clamp(64px, 8vw, 108px); }
+.sec-head .lede, .h2 + .lede { margin-top: 16px; }
+.sec-head .h2 + .lede { margin-top: 0; }
+
+/* Bands: every second section sits on soft sage */
+#proof, #numbers, #prices > section:nth-of-type(2), #start-in-action, #start-packages, :is(#services, #projects, #about) > section:nth-of-type(even) { background: var(--band); }
+.kicker { background: var(--accent-soft); color: var(--accent); }
+:is(#proof, #numbers, #start-in-action, #start-packages, #prices > section:nth-of-type(2), :is(#services, #projects, #about) > section:nth-of-type(even)) .kicker { background: #fff; }
+.calc-out .kicker { padding-left: 0; }
+.fit-wrap, #start-packages .tier, #start-packages .from-price { background: var(--surface); }
+.teaser { background: var(--accent-soft); border-color: transparent; }
+.teaser .btn-ghost { background: #fff; }
+p { text-wrap: pretty; }
+a[href^="tel:"] { white-space: nowrap; }
+#numbers .el-stats > div, :is(#projects, #about) > section:nth-of-type(even) :is(.care-list li, .proj-grid article) { border-color: #d3dfd9; }
+
+/* Links you can tap are green */
+.el-links a, .el-rows a, .el-ring-line a, .email-line a { color: var(--accent); font-weight: 600; }
+.el-list summary::after { color: var(--accent); }
+.el-list summary { transition: color .2s ease; padding-right: 4px; }
+#home #tech-check .tc-list { padding-top: 8px; }
+
+/* Homepage */
+.el-hero { background: linear-gradient(180deg, var(--bg), var(--band) 45%, var(--bg)); }
+.el-n { color: var(--accent); }
+.el-wide { max-width: none; }
+@media (min-width: 1024px) {
+  .el-hero { padding-block: 88px 48px; }
+  .el-hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .el-h1 { max-width: none; }
+  .el-h1 .el-soft { display: block; max-width: 20ch; margin-inline: auto; }
+  .el-sub { max-width: 58ch; }
+  .el-hero .el-actions { justify-content: center; }
+  #watch { padding-top: 48px; }
+  .el-vid-head { text-align: center; }
+  .el-vid-head .el-lead { max-width: 56ch; margin-inline: auto; }
+  .el-vid-more { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 96px; align-items: start; }
+  .el-vid-more .el-links { margin-top: 0; grid-column: 1; }
+  .el-vid-more .el-tx { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .el-split { display: grid; grid-template-columns: 5fr 7fr; gap: 96px; align-items: start; }
+  .el-split .el-list { margin-top: 0; }
+  .el-split .el-lead { margin-top: 0; }
+  #packages .el-split > :first-child { position: sticky; top: 120px; }
+}
+
+/* Footer: deep green, so the page finishes properly */
+footer.site { background: var(--panel); color: var(--panel-dim); border-top: 0; padding-block: 72px 40px; }
+footer.site .foot h4, footer.site .brand { color: var(--panel-ink); }
+footer.site .brand small, footer.site .consent, footer.site .cta-note { color: var(--panel-dim); }
+footer.site .foot a:not(.btn):not(.brand) { color: var(--panel-ink); text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; }
+footer.site .copyline { border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px; }
+footer.site .btn-primary { background: var(--panel-hi); color: #06201b; --el-fill: #ffffff; }
+footer.site .btn-primary:hover { background: #a5e6d7; color: #06201b; }
+footer.site .btn.el-arrow:hover::after { filter: invert(1) !important; }
+footer.site :focus-visible { outline-color: var(--panel-hi); }
+footer.site #news-msg { color: var(--panel-ink); }
+@media (max-width: 760px) { section { padding-block: 52px; } footer.site { padding-top: 52px; } }
+@media (max-width: 700px) { body { padding-bottom: 0; } footer.site { padding-bottom: 110px; } } /* room for the bottom bar, in the footer's own colour */
 </style>
 
 </head>
@@ -1309,12 +1369,14 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
 
 <section class="line" id="hi-jake">
   <div class="wrap">
-    <div style="max-width:760px">
-      <p class="kicker">About</p>
-      <h2 class="h2">A real person, who picks up the phone</h2>
+    <div class="el-split">
+      <div><p class="kicker">About</p>
+      <h2 class="h2">A real person, who picks up the phone</h2></div>
+      <div>
       <p class="el-lead">I'm Jake McGrath. I started Second Wind because I kept seeing good business owners buried in admin and sold tech they didn't need.</p>
       <p class="el-p">We work with businesses all over Australia over Zoom. We do the techy bits, you approve everything, and you're never locked in.</p>
       <p class="el-links"><a href="#about">More about Jake →</a><a href="tel:0417813548">Ring Jake: 0417 813 548</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -1340,11 +1402,11 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
 </section>
 
 <section class="line" id="packages">
-  <div class="wrap">
-    <p class="kicker">What we do</p>
+  <div class="wrap el-split">
+    <div><p class="kicker">What we do</p>
     <h2 class="h2">Helpers for the jobs that eat your day</h2>
-    <p class="lede">Each one is set up for you, in your business's own words, and you approve everything before it goes out.</p>
-    <div class="el-list">
+    <p class="lede">Each one is set up for you, in your business's own words, and you approve everything before it goes out.</p></div>
+    <div><div class="el-list">
       <details open><summary>Missed-call text back</summary><p>Miss a call while you're serving and the caller gets a friendly text straight away, so they don't ring the next business.</p></details>
       <details><summary>Website chat helper</summary><p>Answers the everyday questions on your website day and night, in your words, and passes anything tricky to you.</p></details>
       <details><summary>Invoice reminders</summary><p>Polite reminders go out from Xero or MYOB, in your name, so you get paid without the awkward chasing.</p></details>
@@ -1356,7 +1418,7 @@ img.sk-fade { animation: sk-in .5s var(--ease-out); }
       <p><b>Pricing on request:</b> after your free Shop Tech Check we send a written quote for just what you need. Founding Shops get a special founding-member price on their setup (5 places).</p>
       <p class="el-links"><a href="#services">See everything we do →</a><a href="#prices">See how pricing works →</a></p>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="line" id="numbers" aria-labelledby="h-num">
